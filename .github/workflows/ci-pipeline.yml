@@ -54,7 +54,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        django: ["6.0"]
+        django: ["6.0", "6.1"]
     steps:
       - uses: actions/checkout@v4
       - name: Python setup

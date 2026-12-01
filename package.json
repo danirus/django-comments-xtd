@@ -68,6 +68,6 @@
     "sinon": "^21.0.1",
     "stylelint": "^16.19.1",
     "stylelint-config-standard-scss": "^16.0.0",
-    "terser": "^5.36.0"
+    "terser": "^5.51.3"
   }
 }

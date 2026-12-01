@@ -1,5 +1,11 @@
 # Change Log
 
+## [2.10.14] - 2026-12-01
+
+* Reject reply_to pointing to a comment on another object, [PR#572](https://github.com/danirus/django-comments-xtd/pull/572).
+* Return 400 instead of 500 when the avatar preview gets no email, [PR#571](https://github.com/danirus/django-comments-xtd/pull/571).
+* Extends CI workflow to Django 6.1.
+
 ## [2.10.13] - 2026-09-24
 
 * Allows djangorestframework between >=3.12 and <3.19.

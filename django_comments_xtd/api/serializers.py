@@ -322,14 +322,14 @@ class ReadCommentSerializer(serializers.ModelSerializer):
         return obj.get_absolute_url()
 
     def get_flags(self, obj):
-        qs = obj.flags.filter(flag=CommentFlag.SUGGEST_REMOVAL)
         return [
             {
                 "flag": "removal",
                 "user": settings.COMMENTS_XTD_FN_USER_REPR(flag.user),
                 "id": flag.user.id,
             }
-            for flag in qs
+            for flag in obj.flags.all()
+            if flag.flag == CommentFlag.SUGGEST_REMOVAL
         ]
 
 

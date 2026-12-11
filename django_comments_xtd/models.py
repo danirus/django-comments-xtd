@@ -225,7 +225,10 @@ class XtdComment(Comment):
             fkwds["is_removed"] = False
 
         return (
-            get_model().objects.prefetch_related(*prefetch_args).filter(**fkwds)
+            get_model()
+            .objects.select_related("content_type")
+            .prefetch_related(*prefetch_args)
+            .filter(**fkwds)
         )
 
 

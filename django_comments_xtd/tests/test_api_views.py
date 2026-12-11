@@ -22,6 +22,7 @@ from django_comments_xtd import get_model
 from django_comments_xtd.api import views
 from django_comments_xtd.conf import settings
 from django_comments_xtd.models import (
+    CommentFlag,
     publish_or_withhold_on_pre_save,
 )
 from django_comments_xtd.tests import views as tviews
@@ -359,6 +360,27 @@ class CommentListTestCase(APITestCase):
         self.assertEqual(len(data), 5)
         for cm, cm_id in zip(data, [1, 3, 4, 2, 5], strict=True):
             self.assertEqual(cm["id"], cm_id)
+
+    def test_get_list_query_count_does_not_grow_with_comments(self):
+        site = Site.objects.get(pk=1)
+        for i in range(6):
+            cm = get_model().objects.create(
+                content_object=self.article,
+                site=site,
+                comment=f"comment {i}",
+                submit_date=datetime.now(),
+            )
+            CommentFlag.objects.create(
+                comment=cm,
+                user=User.objects.create_user(f"user{i}", f"u{i}@example.com"),
+                flag=CommentFlag.SUGGEST_REMOVAL,
+            )
+        with self.assertNumQueries(5):
+            resp = self._send_request()
+        self.assertEqual(resp.status_code, 200)
+        data = json.loads(resp.rendered_content)
+        self.assertEqual(len(data), 6)
+        self.assertEqual(len(data[0]["flags"]), 1)
 
     # Missing enhancement: extend the capacity to customize the comment model
     # to the API, so that a comment model can be used in combination with its

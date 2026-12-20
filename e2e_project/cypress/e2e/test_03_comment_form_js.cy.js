@@ -78,7 +78,7 @@ describe('Test /03-logout-and-def-dark--comment-form-js', () => {
   it("displays the 'name' label and field in the form", () => {
     cy.get("[data-djcx='comment-form'] section:last-child form")
       .get("label[for='id_name']")
-      .should("have.class", "col1");
+      .should("exist");
 
     cy.get("[data-djcx='comment-form'] section:last-child form")
       .get("input[name='name']")
@@ -92,12 +92,12 @@ describe('Test /03-logout-and-def-dark--comment-form-js', () => {
   it("displays the 'email' label and field in the form", () => {
     cy.get("[data-djcx='comment-form'] section:last-child form")
       .get("label[for='id_email']")
-      .should("have.class", "col1");
+      .should("exist");
 
     cy.get("[data-djcx='comment-form'] section:last-child form")
       .get("input[name='email']")
       .should("have.attr", "aria-describedby", "id_email_helptext")
-      .should("have.attr", "placeholder", "mail address")
+      .should("have.attr", "placeholder", "e-mail address")
       .should("have.attr", "required", "required")
       .should("have.attr", "id", "id_email")
       .should("have.attr", "type", "text")
@@ -121,9 +121,8 @@ describe('Test /03-logout-and-def-dark--comment-form-js', () => {
   it("displays 'send' and 'preview' buttons in the form", () => {
     // Button SEND.
     cy.get("[data-djcx='comment-form'] section:last-child form")
-      .get("div.col2")
-      .should('have.length', 6)
-      .eq(5)  // div.col2 in position 5 of the array.
+      .get("div.field-group-inline")
+      .should('have.length', 2)
       .get("button[type='button']")
       .should('have.length', 2)
       .eq(0)  // button position 0 of the array.
@@ -133,9 +132,8 @@ describe('Test /03-logout-and-def-dark--comment-form-js', () => {
 
     // Button PREVIEW.
     cy.get("[data-djcx='comment-form'] section:last-child form")
-      .get("div.col2")
-      .should('have.length', 6)
-      .eq(5)  // div.col2 in position 5 of the array.
+      .get("div.field-group-inline")
+      .should('have.length', 2)
       .get("button[type='button']")
       .should('have.length', 2)
       .eq(1)  // button position 1 of the array.

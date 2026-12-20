@@ -63,8 +63,8 @@
   }
 
   .helper-text {
-    margin-top: -.7rem;
     font-size: var(--djcx-helper-text-font-size);
+    color: var(--djcx-helper-text-color);
 
     &.error {
       color: var(--djcx-helper-text-error-color);

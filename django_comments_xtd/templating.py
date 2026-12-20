@@ -192,8 +192,10 @@ template_patterns = {
     },
     "reacted_js": {
         "themed": [
-            "comments/{theme_dir}/{app_label}/{model}/"
-            "comment_reactions_js.html",
+            (
+                "comments/{theme_dir}/{app_label}/{model}/"
+                "comment_reactions_js.html"
+            ),
             "comments/{theme_dir}/{app_label}/comment_reactions_js.html",
             "comments/{theme_dir}/comment_reactions_js.html",
             "comments/{app_label}/{model}/comment_reactions_js.html",
@@ -276,8 +278,10 @@ template_patterns = {
     },
     "users_reacted_to_comment": {
         "themed": [
-            "comments/{theme_dir}/{app_label}/{model}/"
-            "users_reacted_to_comment.html",
+            (
+                "comments/{theme_dir}/{app_label}/{model}/"
+                "users_reacted_to_comment.html"
+            ),
             "comments/{theme_dir}/{app_label}/users_reacted_to_comment.html",
             "comments/{theme_dir}/users_reacted_to_comment.html",
             "comments/{app_label}/{model}/users_reacted_to_comment.html",

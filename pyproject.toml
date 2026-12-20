@@ -4,19 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 requires-python = ">=3.12"
-authors = [
-    {name = "Daniela Rus Morales", email = "danirus@eml.cc"}
-]
+authors = [{ name = "Daniela Rus Morales", email = "danirus@eml.cc" }]
 classifiers = [
-        'Development Status :: 5 - Production/Stable',
-        'Environment :: Web Environment',
-        'Intended Audience :: Developers',
-        'Operating System :: OS Independent',
-        'Programming Language :: Python',
-        'Programming Language :: Python :: 3',
-        'Framework :: Django',
-        'Natural Language :: English',
-        'Topic :: Internet :: WWW/HTTP :: Dynamic Content :: News/Diary',
+    'Development Status :: 5 - Production/Stable',
+    'Environment :: Web Environment',
+    'Intended Audience :: Developers',
+    'Operating System :: OS Independent',
+    'Programming Language :: Python',
+    'Programming Language :: Python :: 3',
+    'Framework :: Django',
+    'Natural Language :: English',
+    'Topic :: Internet :: WWW/HTTP :: Dynamic Content :: News/Diary',
 ]
 dependencies = [
     "Django >=5, <6.2",
@@ -50,11 +48,11 @@ dev = [
     "tox >=4.25, <4.26",
 ]
 docs = [
-    "sphinx >=8, <9",
-    "myst-parser >=4.0.0, <4.1",
-    "sphinx-colorschemed-images >=0.2.2",
+    "sphinx >=9.1, <10",
+    "myst-parser >=5.2.1, <5.3",
+    "sphinx-colorschemed-images >=0.2.3",
     "sphinx-copybutton >=0.5.2, <1.0.0",
-    "sphinx-nefertiti >=0.8.2",
+    "sphinx-nefertiti >=0.10.0",
 ]
 
 [tool.coverage.run]
@@ -71,14 +69,10 @@ omit = [
 
 [tool.setuptools.packages.find]
 where = ["."]
-exclude = [
-    "docs",
-    "example",
-    "node_modules",
-]
+exclude = ["docs", "example", "node_modules"]
 
 [tool.setuptools.dynamic]
-version = {attr = "django_comments_xtd.get_version"}
+version = { attr = "django_comments_xtd.get_version" }
 
 [tool.ruff]
 target-version = "py310"
@@ -94,19 +88,19 @@ line-length = 80
 
 [tool.ruff.lint]
 extend-select = [
-    "B",   # flake8-bugbear
-    "C4",  # flake8-comprehensions
+    "B",  # flake8-bugbear
+    "C4", # flake8-comprehensions
     # "FURB",# refurb (modernising code)
-    "I",   # isort
-    "ICN", # flake8-import-conventions
-    "PERF",# perflint (performance anti-patterns)
-    "PGH", # pygrep-hooks
-    "PIE", # flake8-pie
-    "PTH", # flake8-use-pathlib
-    "RUF", # Ruff-specific rules
-    "SIM", # flake8-simplify
-    "UP",  # pyupgrade
-    "T20", # flake8-print
+    "I",    # isort
+    "ICN",  # flake8-import-conventions
+    "PERF", # perflint (performance anti-patterns)
+    "PGH",  # pygrep-hooks
+    "PIE",  # flake8-pie
+    "PTH",  # flake8-use-pathlib
+    "RUF",  # Ruff-specific rules
+    "SIM",  # flake8-simplify
+    "UP",   # pyupgrade
+    "T20",  # flake8-print
 ]
 
 [tool.pytest]

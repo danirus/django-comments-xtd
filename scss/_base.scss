@@ -31,8 +31,7 @@
   }
 
   label {
-    margin: auto 0;
-    text-align: right;
+    margin: 4px;
     font-size: var(--djcx-form-font-size);
   }
 
@@ -51,8 +50,13 @@
 
   textarea {
     width: 100%;
+    height: 10rem;
     padding: var(--djcx-textarea-padding);
     line-height: var(--djcx-textarea-line-height);
+
+    @media (width >= 576px) {
+      height: 5rem;
+    }
   }
 
   input:focus,
@@ -68,7 +72,7 @@
   input[type="email"],
   input[type="password"] {
     width: 100%;
-    padding: .3rem .5rem;
+    padding: .5rem 1rem;
   }
 
   input[type="checkbox"] {

@@ -13,6 +13,8 @@
   --djcx-button-small-font-size: 0.75rem;
   --djcx-button-small-padding: 0.2rem 0.8rem;
   --djcx-comment-box-border-radius: 3px;
+  --djcx-comment-form-border-width: 1px;
+  --djcx-comment-form-border-radius: 3px;
   --djcx-form-font-size: .9rem;
   --djcx-h5-font-size: 1.2rem;
   --djcx-h5-font-weight: 400;
@@ -21,10 +23,10 @@
   --djcx-font-family: inherit;
   --djcx-font-weight: inherit;
   --djcx-form-font-weight: inherit;
-  --djcx-helper-text-font-size: .85rem;
+  --djcx-helper-text-font-size: .80rem;
   --djcx-max-width: 735px;
   --djcx-textarea-line-height: 1.5;
-  --djcx-textarea-padding: 4px 12px;
+  --djcx-textarea-padding: .5rem 1rem;
   --djcx-reactions-panel-font-size: .825rem;
   --djcx-highlight-background-animation-name: highlight-comment-background;
   --djcx-highlight-background-animation-duration: 4s;
@@ -35,7 +37,7 @@
 }
 
 @mixin light-theme {
-  --djcx-background-color: rgb(255 255 255);
+  --djcx-background-color: #ebeee7;
   --djcx-background-color-highlight: #fee;
   --djcx-border-color-subtle: #d7d7d7;
   --djcx-border-color-highlight: red;
@@ -114,6 +116,7 @@
   --djcx-color-level-1: hsl(207deg 90% 54%);
   --djcx-color-level-2: hsl(207deg 90% 74%);
 
+  --djcx-helper-text-color: #444;
   --djcx-helper-text-error-color: red;
   --djcx-input-background-color: #fff;
   --djcx-input-background-color-focus: #fff;
@@ -134,7 +137,7 @@
 }
 
 @mixin dark-theme {
-  --djcx-background-color: rgb(40 40 50);
+  --djcx-background-color: #1e1d26;
   --djcx-background-color-highlight: #423;
   --djcx-border-color-subtle: #3b3a46;
   --djcx-border-color-highlight: red;
@@ -201,6 +204,7 @@
   --djcx-color-level-1: hsl(207deg 90% 54%);
   --djcx-color-level-2: hsl(207deg 90% 74%);
 
+  --djcx-helper-text-color: #999;
   --djcx-helper-text-error-color: rgb(253 75 75);
   --djcx-input-background-color: #3b3b4f;
   --djcx-input-background-color-focus: #3e3e52;

@@ -63,7 +63,7 @@ urlpatterns = [
             extra_context={
                 # Step 1. Add an entry here if it's a mockup using the default theme.
                 #         Otherwise scroll to find the appropriate list.
-                "default_theme_mockups": [
+                "standard_views": [
                     {
                         "title": "01: Comments not allowed",
                         "url1": "01-def-light--comments-not-allowed",
@@ -164,6 +164,8 @@ urlpatterns = [
                         "url1": "20-def-light--vote-on-comment",
                         "url2": "20-def-dark--vote-on-comment",
                     },
+                ],
+                "default_theme_mockups": [
                     {
                         "title": "1 comment, level 0, options off",
                         "url1": "def-light--1-comment-level-0-options-off",

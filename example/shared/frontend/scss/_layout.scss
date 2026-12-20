@@ -41,8 +41,9 @@ footer .container {
 @media screen and (width < 839px) {
   .container {
     width: 100%;
-    padding-left: 16px;
-    padding-right: 16px;
+
+    // padding-left: 16px;
+    // padding-right: 16px;
     flex-direction: column;
   }
 

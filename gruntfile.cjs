@@ -1,7 +1,5 @@
 'use strict';
 
-const globalThreshold = 50; // Global code coverage threshold (as a percentage)
-
 module.exports = function configureGrunt(grunt) {
   grunt.initConfig({
     shell: {

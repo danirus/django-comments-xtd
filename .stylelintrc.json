@@ -1,22 +1,40 @@
 {
   "extends": "stylelint-config-standard-scss",
   "customSyntax": "postcss-scss",
-  "ignoreFiles": ["**.*.min.css*"],
+  "ignoreFiles": [
+    "**.*.min.css*"
+  ],
   "rules": {
-    "selector-max-type": [2, {"ignore": ["descendant"]}],
-    "no-descending-specificity": null
+    "comment-empty-line-before": null,
+    "no-descending-specificity": null,
+    "selector-max-type": [
+      2,
+      {
+        "ignore": [
+          "descendant"
+        ]
+      }
+    ]
   },
   "overrides": [
     {
       "files": "scss/*.scss",
       "rules": {
         "color-named": [
-          "always-where-possible", { "ignoreProperties": "/./" }
+          "always-where-possible",
+          {
+            "ignoreProperties": "/./"
+          }
         ],
         "custom-property-empty-line-before": null,
         "declaration-no-important": null,
         "scss/at-function-named-arguments": [
-          "never", { "ignoreFunctions": ["color.scale"] }
+          "never",
+          {
+            "ignoreFunctions": [
+              "color.scale"
+            ]
+          }
         ],
         "selector-class-pattern": null
       }

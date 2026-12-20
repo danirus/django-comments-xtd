@@ -1,4 +1,6 @@
-import { get_cookie, get_login_url, get_flag_url } from "./utils.js";
+import { computePosition, flip } from '@floating-ui/dom';
+
+import { get_cookie, get_flag_url, get_login_url } from "./utils.js";
 
 
 export default class FlaggingHandler {
@@ -12,9 +14,20 @@ export default class FlaggingHandler {
     this.qs_flag = '[data-djcx-action="flag"]';
     this.on_click = this.on_click.bind(this);
 
-    for(const el of document.querySelectorAll(this.qs_flag)) {
-      el.addEventListener("click", this.on_click)
+    for (const el of document.querySelectorAll(this.qs_flag)) {
+      //   el.addEventListener("click", this.on_click)
+      const tooltip = el.nextElementSibling;
+      computePosition(el, tooltip, {
+        placement: 'right',
+        middleware: [flip()],
+      }).then(({ x, y }) => {
+        Object.assign(tooltip.style, {
+          left: `${x}px`,
+          top: `${y}px`,
+        });
+      });
     }
+
   }
 
   on_click(event) {

@@ -14,7 +14,7 @@
       <div class="column">
         {% if messages %}
           {% for message in messages %}
-            <ul class="col1-2 message message-{{ message.tags }}">
+            <ul class="message message-{{ message.tags }}">
               <li class="text-{{ message.tags }}">{{ message }}</li>
             </ul>
           {% endfor %}
@@ -24,40 +24,41 @@
           This website places <strong>three cookies</strong> in your browser. One called <strong><code>csrftoken</code></strong> to send form data to the web server with security, another called <strong><code>sessionid</code></strong> to keep you logged in, and the last one called <strong><code>language</code></strong> to store your site language preference. It does not use third party tracking systems.
         </p>
         <h3 class="my-4">{% trans "Login with your email and password" %}</h3>
-        <div class="grid-form">
+        <div class="user-form">
           <form method="POST">
             {% csrf_token %}
             {% if form.errors %}
-              <div class="col1-2 alert alert-error text-error">
+              <div class="alert alert-error text-error">
                 {% trans form.non_field_errors.0 %}
               </div>
             {% endif %}
 
-            <label class="col1" for="{{ form.email.id_for_label }}">
-              {% trans form.email.label %}
-            </label>
-            <div class="col2">{{ form.email }}</div>
-
-            <label class="col1" for="{{ form.password.id_for_label }}">
-              {% trans form.password.label %}
-            </label>
-            <div class="col2">{{ form.password }}</div>
-
-            <div class="col2">
-              <label for="{{ form.remember.id_for_label }}">
-                {{ form.remember }}&nbsp;{{ form.remember.label }}
+            <div class="field-group">
+              <label for="{{ form.email.id_for_label }}">
+                {% trans form.email.label %}
               </label>
+              <div>{{ form.email }}</div>
             </div>
 
-            <div class="col2">
-              <div class="inline-left">
-                <button class="primary" type="submit" name="submit" tabindex="4">
-                  {% trans 'Log in' %}
-                </button>
-              </div>
+            <div class="field-group">
+              <label for="{{ form.password.id_for_label }}">
+                {% trans form.password.label %}
+              </label>
+              <div>{{ form.password }}</div>
             </div>
 
-            <div class="col2">
+            <div class="field-group-inline">
+              {{ form.remember }}
+              <label for="{{ form.remember.id_for_label }}">{{ form.remember.label }}</label>
+            </div>
+
+            <div class="field-group-inline">
+              <button class="primary" type="submit" name="submit" tabindex="4">
+                {% trans 'Log in' %}
+              </button>
+            </div>
+
+            <div class="text-center">
               <a class="small" href="{% url 'reset-password' %}">{% trans "Lost or forgot your password?" %}</a><br/>
               <a class="small" href="{% url 'register' %}">{% trans "Have no account? Register." %}</a>
             </div>

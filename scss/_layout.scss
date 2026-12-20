@@ -41,11 +41,12 @@
   }
 
   .comment-form {
-    background-color: var(--djcx-background-color);
-    border: var(--djcx-comment-form-border-width) solid var(--djcx-border-color-subtle);
-    border-radius: var(--djcx-comment-form-border-radius);
     display: flex;
     flex-direction: column;
+    width: 100%;
+    border-radius: var(--djcx-comment-form-border-radius);
+    background-color: var(--djcx-background-color);
+    border: var(--djcx-comment-form-border-width) solid var(--djcx-border-color-subtle);
 
     form {
       display: flex;
@@ -64,45 +65,47 @@
       margin-top: 0;
     }
 
-    .field-group {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .field-group-inline {
-      display: inline-flex;
-      gap: .3rem;
-      justify-content: center;
-      align-items: center;
-      line-height: 1.3;
-    }
-
     @media (width >= 576px) {
       form {
         padding: 1.5rem 2.5rem;
       }
+    }
+  }
 
-      .field-group {
-        flex-direction: row;
-        align-items: start;
-        gap: .5rem;
-        width: 100%;
+  .field-group {
+    display: flex;
+    flex-direction: column;
+  }
 
-        & > div {
-          flex-grow: 1;
-          max-width: 50%;
-        }
+  .field-group-inline {
+    display: inline-flex;
+    gap: .3rem;
+    justify-content: center;
+    align-items: center;
+    line-height: 1.3;
+  }
 
-        input[type="text"], input[type="email"] {
-          flex-grow: 1;
-        }
+  @media (width >= 576px) {
+    .field-group {
+      flex-direction: row;
+      align-items: start;
+      gap: .5rem;
+      width: 100%;
 
-        & > label {
-          flex-grow: 1;
-          max-width: 25%;
-          line-height: 2.2;
-          text-align: right;
-        }
+      & > div {
+        flex-grow: 1;
+        max-width: 50%;
+      }
+
+      input[type="text"], input[type="email"] {
+        flex-grow: 1;
+      }
+
+      & > label {
+        flex-grow: 1;
+        max-width: 25%;
+        line-height: 2.2;
+        text-align: right;
       }
     }
   }
@@ -134,44 +137,9 @@
       padding: 1.5rem 1rem;
     }
 
-    .field-group {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .field-group-inline {
-      display: inline-flex;
-      gap: .3rem;
-      justify-content: center;
-      align-items: center;
-      line-height: 1.3;
-    }
-
     @media (width >= 576px) {
       form {
         padding: 1.5rem 2.5rem;
-      }
-
-      .field-group {
-        flex-direction: row;
-        align-items: center;
-        gap: .5rem;
-        width: 100%;
-
-        & > div {
-          flex-grow: 1;
-          max-width: 50%;
-        }
-
-        input[type="text"], input[type="email"] {
-          flex-grow: 1;
-        }
-
-        & > label {
-          flex-grow: 1;
-          max-width: 25%;
-          text-align: right;
-        }
       }
     }
 

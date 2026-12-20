@@ -20,5 +20,6 @@ recursive-exclude django_comments_xtd/static/django_comments_xtd/js/src *
 recursive-exclude django_comments_xtd/static/django_comments_xtd/js/tests *
 recursive-exclude django_comments_xtd/tests *
 recursive-exclude docs *
+recursive-exclude e2e_project *
 recursive-exclude example *
 recursive-exclude node_modules *

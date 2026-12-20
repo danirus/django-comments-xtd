@@ -35,10 +35,10 @@ class XtdCommentForm(CommentForm):
             attrs={"placeholder": _("name")}
         )
 
-        self.fields["email"].label = _("Mail")
+        self.fields["email"].label = _("E-Mail")
         self.fields["email"].help_text = _("Required for comment verification")
         self.fields["email"].widget = forms.TextInput(
-            attrs={"placeholder": _("mail address")}
+            attrs={"placeholder": _("e-mail address")}
         )
 
         self.fields["url"].label = _("Link")

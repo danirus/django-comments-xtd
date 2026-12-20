@@ -69,5 +69,8 @@
     "stylelint": "^16.19.1",
     "stylelint-config-standard-scss": "^16.0.0",
     "terser": "^5.51.3"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.8.1"
   }
 }

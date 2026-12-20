@@ -1,9 +1,7 @@
-'use strict';
-
 import path from 'node:path';
-import process from 'node:process';
-import getBanner from './banner.js';
 import { fileURLToPath } from 'node:url';
+
+import getBanner from './banner.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,5 +18,6 @@ export default {
     banner: getBanner(),
     generatedCode: 'es2015',
   },
+  external: ['@floating-ui/dom'],
   plugins: []
 };

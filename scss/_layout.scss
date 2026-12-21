@@ -405,48 +405,35 @@
   .vote {
     position: relative;
     display: inline-flex;
-    padding-left: 2px;
-    padding-right: 2px;
     cursor: pointer;
-    align-items: center;
+    align-items: end;
 
     .tooltip {
-      visibility: hidden;
-      width: 180px;
-      background-color: #555;
-      color: #fff;
-      text-align: center;
-      padding: 8px;
-      border-radius: 6px;
-
-      /* Position the tooltip text */
+      display: none;
+      width: max-content;
       position: absolute;
       z-index: 2;
-      bottom: 125%;
-      left: 50%;
-      margin-left: -90px;
-
-      /* Fade in tooltip */
-      opacity: 0;
+      top: 0;
+      left: 0;
+      background-color: #555;
+      color: #fff;
+      padding: 8px;
+      border-radius: 6px;
       transition: opacity 0.3s;
+
+      .arrow {
+        position: absolute;
+        background-color: #555;
+        width: 8px;
+        height: 8px;
+        transform: rotate(45deg);
+      }
     }
 
-    .tooltip::after {
-      /* Tooltip arrow. */
-      content: "";
-      position: absolute;
-      top: 100%;
-      left: 50%;
-      margin-left: -5px;
-      border-width: 5px;
-      border-style: solid;
-      border-color: #555 transparent transparent;
-    }
-
-    &:hover .tooltip {
-      visibility: visible;
-      opacity: 1;
-    }
+    // &:hover .tooltip {
+    //   visibility: visible;
+    //   opacity: 1;
+    // }
   }
 
   /* ---------------------------------------- */
@@ -456,7 +443,7 @@
   }
 
   .reaction .emoji {
-    padding: 0 0 0 2px;
+    padding: 0;
     font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", emoji;
   }
 

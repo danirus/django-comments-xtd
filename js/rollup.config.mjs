@@ -1,5 +1,8 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import commonjs from '@rollup/plugin-commonjs';
+import json from '@rollup/plugin-json';
+import resolve from '@rollup/plugin-node-resolve';
 
 import getBanner from './banner.js';
 
@@ -18,6 +21,5 @@ export default {
     banner: getBanner(),
     generatedCode: 'es2015',
   },
-  external: ['@floating-ui/dom'],
-  plugins: []
+  plugins: [resolve(), json(), commonjs()]
 };

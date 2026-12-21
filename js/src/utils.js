@@ -1,3 +1,5 @@
+import { arrow, computePosition, flip, offset, shift } from '@floating-ui/dom';
+
 export function get_cookie(name) {
   let cookie_value;
   if (document.cookie && document.cookie !== '') {
@@ -80,4 +82,73 @@ export async function digest_loc() {
     .map((b) => b.toString(16).padStart(2, "0"))
     .join(""); // Convert bytes to hex string.
   return hash_hex;
+}
+
+
+export class TooltipHandler {
+  constructor(query_selection) {
+    // Receives a querySelector string and enables
+    // tooltips for all the matching elements.
+    this.query_selection = query_selection;
+    this.show_tooltip = this.show_tooltip.bind(this);
+    this.hide_tooltip = this.hide_tooltip.bind(this);
+    this.update();
+  }
+
+  update() {
+    for (const el of document.querySelectorAll(this.query_selection)) {
+      const tooltip_el = el.nextElementSibling;
+      const arrow_el = tooltip_el.querySelector(".arrow");
+      computePosition(el, tooltip_el, {
+        placement: 'right',
+        middleware: [
+          offset(6),
+          flip(),
+          shift({padding: 5}),
+          arrow({element: arrow_el})
+        ],
+      }).then(({ x, y, placement, middlewareData }) => {
+        Object.assign(tooltip_el.style, {
+          left: `${x}px`,
+          top: `${y}px`,
+        });
+        const {x: arrowX, y: arrowY} = middlewareData.arrow;
+        const staticSide = {
+          top: 'bottom',
+          right: 'left',
+          bottom: 'top',
+          left: 'right',
+        }[placement.split("-")[0]];
+        Object.assign(arrow_el.style, {
+          left: arrowX == undefined ? '' : `${arrowX}px`,
+          top: arrowY == undefined ? '' : `${arrowY}px`,
+          right: '',
+          bottom: '',
+          [staticSide]: '-4px',
+        });
+        const event_list = [
+          ['mouseenter', this.show_tooltip],
+          ['mouseleave', this.hide_tooltip],
+          ['focus', this.show_tooltip],
+          ['blur', this.hide_tooltip],
+        ];
+        for (const [event, listener] of event_list) {
+          el.addEventListener(event, listener);
+        };
+      });
+    }
+  }
+
+  show_tooltip(event) {
+    const el = event.target;
+    const tooltip_el = el.nextElementSibling;
+    tooltip_el.style.display = 'block';
+    this.update();
+  }
+
+  hide_tooltip(event) {
+    const el = event.target;
+    const tooltip_el = el.nextElementSibling;
+    tooltip_el.style.display = '';
+  }
 }

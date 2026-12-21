@@ -1,6 +1,7 @@
 {% extends "comments/base.html" %}
 
 {% load i18n %}
+{% load static %}
 {% load comments %}
 {% load comments_xtd %}
 
@@ -17,7 +18,22 @@
       </h6>
     </div>
     <div class="central-column">
-      <div class="djcx pb32">
+      <div
+        class="djcx pb32"
+        data-djcx="config"
+        {% if user.is_authenticated %}
+        data-djcx-react-url="{% url 'comments-xtd-react' 0 %}"
+        data-djcx-vote-url="{% url 'comments-xtd-vote' 0 %}"
+        data-djcx-flag-url="{% url 'comments-flag' 0 %}"
+        {% else %}
+        data-djcx-login-url="{% url 'login' %}"
+        {% endif %}
+        data-djcx-is-guest-user="{% if user.is_authenticated %}0{% else %}1{% endif %}"
+        data-djcx-is-input-allowed="{% if comments_input_allowed %}1{% else %}0{% endif %}"
+        data-djcx-flagging-enabled="{% if comments_flagging_enabled %}1{% else %}0{% endif %}"
+        data-djcx-reacting-enabled="{% if comments_reacting_enabled %}1{% else %}0{% endif %}"
+        data-djcx-voting-enabled="{% if comments_voting_enabled %}1{% else %}0{% endif %}"
+      >
         <div class="cmthread cmthread--narrow cmthread--l0">
           <span class="vline"></span>
           <div class="thread-group">
@@ -81,4 +97,14 @@
     </div>
   </article>
 </main>
+{% endblock %}
+
+{% block extra_html %}
+<div class="djcx">
+  {% render_comment_reactions_panel_template %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module" src="{% static 'django_comments_xtd/js/djcx.min.js' %}"></script>
 {% endblock %}

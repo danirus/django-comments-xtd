@@ -1,5 +1,5 @@
 import ReactionsPanel from "./reactions_panel.js";
-import { get_login_url, get_react_url } from "./utils.js";
+import { get_login_url, get_react_url, TooltipHandler } from "./utils.js";
 
 
 export default class ReactionHandler {
@@ -41,6 +41,7 @@ export default class ReactionHandler {
       login_url: this.login_url,
       react_url: this.react_url
     });
+    this.tooltip_handler = new TooltipHandler(".reaction");
   }
 
   hide_panel() {

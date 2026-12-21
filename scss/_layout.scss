@@ -406,12 +406,13 @@
     position: relative;
     display: inline-flex;
     cursor: pointer;
-    align-items: end;
+    align-items: center;
 
     .tooltip {
       display: none;
       width: max-content;
       position: absolute;
+      max-width: 200px;
       z-index: 2;
       top: 0;
       left: 0;
@@ -419,6 +420,7 @@
       color: #fff;
       padding: 8px;
       border-radius: 6px;
+      text-align: center;
       transition: opacity 0.3s;
 
       .arrow {
@@ -434,6 +436,14 @@
     //   visibility: visible;
     //   opacity: 1;
     // }
+  }
+
+  .tip-container > .reaction {
+    margin: 0 2px;
+
+    & > span:first-child {
+      margin-right: 2px;
+    }
   }
 
   /* ---------------------------------------- */

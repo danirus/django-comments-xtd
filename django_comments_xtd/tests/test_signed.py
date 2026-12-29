@@ -3,8 +3,9 @@ Tests borrowed from Simon Willison's Django-OpenID project:
   * https://github.com/simonw/django-openid
 """
 
-import pytest
 from django.conf import settings
+
+import pytest
 
 from django_comments_xtd import signed
 
@@ -36,7 +37,7 @@ def test_sign_is_reversible():
         b"3098247:529:087:",
         b"jkw osanteuh ,rcuh nthu aou oauh ,ud du",
         # "\u2019",
-        "\u2019".encode("utf8"),  # noqa: UP012
+        "\u2019".encode(),
     )
     for example in examples:
         assert example != signed.sign(example)

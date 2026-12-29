@@ -12,6 +12,11 @@ template_patterns = {
             "comments/bad_form.html",
         ],
     },
+    "config_attributes": {
+        "default": [
+            "comments/config_attributes.html",
+        ]
+    },
     "discarded": {
         "themed": [
             "comments/{theme_dir}/discarded.html",
@@ -35,6 +40,15 @@ template_patterns = {
         ],
         "default": [
             "comments/comment_flags.html",
+        ],
+    },
+    "flagged": {
+        "themed": [
+            "comments/{theme_dir}/flagged.html",
+            "comments/flagged.html",
+        ],
+        "default": [
+            "comments/flagged.html",
         ],
     },
     "form": {
@@ -217,10 +231,10 @@ template_patterns = {
     },
     "reactions_panel": {
         "themed": [
-            "comments/{theme_dir}/reactions_panel_template.html",
-            "comments/reactions_panel_template.html",
+            "comments/{theme_dir}/reactions_panel.html",
+            "comments/reactions_panel.html",
         ],
-        "default": ["comments/reactions_panel_template.html"],
+        "default": ["comments/reactions_panel.html"],
     },
     "reply": {
         "themed": [

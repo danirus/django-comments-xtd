@@ -1,7 +1,7 @@
 #
-# Two models: Article and Story. They have the same fields.
+# Three models: Article, Story and Tale. They have the same fields.
 # The only difference is that Article do not have enabled
-# flags, reactions and votes, while Story do have all them
+# flags, reactions and votes, while Story has all of them
 # enabled.
 #
 
@@ -98,7 +98,7 @@ class ArticleCommentsL3(CommonProse):
 # Stories allow comment flagging, votes, and emotions. Story's detail
 # template do not use django-comments-xtd JavaScript plugin. So comment
 # form submission, comment preview, comment reply, flagging, votes and
-# emotions are take place
+# emotions take place
 # via backend.
 
 

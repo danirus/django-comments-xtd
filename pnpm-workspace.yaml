@@ -1,0 +1,6 @@
+allowBuilds:
+  '@parcel/watcher': true
+  cypress: true
+  puppeteer: true
+overrides:
+  '@floating-ui/dom': link:../../../Repos/floating-ui/packages/dom

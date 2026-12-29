@@ -1,11 +1,11 @@
 from django.urls import include, path, re_path
+
 from django_comments.views.comments import comment_done
 from django_comments.views.moderation import (
     approve,
     approve_done,
     delete,
     delete_done,
-    flag_done,
 )
 from rest_framework.urlpatterns import format_suffix_patterns
 
@@ -38,7 +38,11 @@ urlpatterns = [
     re_path(
         r"^flag/(\d+)/$", views.FlagCommentView.as_view(), name="comments-flag"
     ),
-    re_path(r"^flagged/$", flag_done, name="comments-flag-done"),
+    re_path(
+        r"^flagged/$",
+        views.FlagCommentDoneView.as_view(),
+        name="comments-flag-done",
+    ),
     re_path(r"^delete/(\d+)/$", delete, name="comments-delete"),
     re_path(r"^deleted/$", delete_done, name="comments-delete-done"),
     re_path(r"^approve/(\d+)/$", approve, name="comments-approve"),

@@ -8,6 +8,7 @@ from django.contrib.sites.shortcuts import get_current_site
 from django.core.mail import EmailMultiAlternatives
 from django.http.response import HttpResponseRedirect
 from django.utils.crypto import salted_hmac
+
 from rest_framework import status
 from rest_framework.exceptions import PermissionDenied
 

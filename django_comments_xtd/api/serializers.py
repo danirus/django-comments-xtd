@@ -5,8 +5,8 @@ from django.contrib.contenttypes.models import ContentType
 from django.contrib.sites.shortcuts import get_current_site
 from django.utils import formats, timezone
 from django.utils.html import escape
-from django.utils.translation import activate, get_language
-from django.utils.translation import gettext as _
+from django.utils.translation import activate, get_language, gettext as _
+
 from django_comments import get_form
 from django_comments.forms import CommentSecurityForm
 from django_comments.models import CommentFlag
@@ -74,7 +74,7 @@ class WriteCommentSerializer(serializers.Serializer):
         if value.strip():
             return value.strip()
         if self.request.user.is_authenticated:
-            UserModel = apps.get_model(settings.AUTH_USER_MODEL)  # ruff: N806
+            UserModel = apps.get_model(settings.AUTH_USER_MODEL)  # noqa: N806
             if hasattr(UserModel, "get_email_field_name"):
                 email_field = UserModel.get_email_field_name()
                 email = getattr(self.request.user, email_field, None)

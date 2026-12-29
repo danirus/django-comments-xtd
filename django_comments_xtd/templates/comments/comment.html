@@ -36,10 +36,12 @@
     <div id="cm-feedback-{{ comment.id }}" class="feedback feedback-bordered">
       {% if not comment.is_removed %}
         {% if comments_reacting_enabled %}
+          {% get_user_reactions for comment as user_reactions %}
           {% include "comments/comment_reactions.html" %}
           {% if comments_input_allowed %}
-            <div class="inline-block sepseq">
-              <a data-djcx="reactions-panel" data-comment="{{ comment.id }}" class="small" data-user-auth="{{ user.is_authenticated }}" href="{% url 'comments-xtd-react' comment.id %}#{{ anchor }}" {% if not user.is_authenticated %}data-login-next="{% get_comment_permalink comment %}"{% endif %}>{% trans "React" %}</a>
+            <div class="reactions-block inline-block sepseq">
+              <a class="small" data-djcx-action="toggle-reactions-panel" data-comment="{{ comment.id }}" data-user-auth="{{ user.is_authenticated }}" {% if not user.is_authenticated %}data-login-next="{% get_comment_permalink comment %}"{% endif %}  href="{% url 'comments-xtd-react' comment.id %}#{{ anchor }}">{% trans "React" %}</a>
+              {% render_reactions_panel user_reactions %}
             </div>
           {% endif %}
         {% endif %}

@@ -59,7 +59,7 @@ describe("Test /17-def-dark--react-to-comment", () => {
      * This test clicks on the button "SMILE", checks that the comment
      * displays the "SMILE" feedback, then clicks again on the button
      * "SMILE", and checks that the "SMILE" feedback is not displayed
-     * in the comment.
+     * in the comment.g
      */
     // Find the 'flag' button and click on it.
     cy.get("form > div.buttons-row").first()
@@ -79,24 +79,25 @@ describe("Test /17-def-dark--react-to-comment", () => {
       .should("have.class", "text-center")
       .should("contain", "Thanks for taking the time to participate");
 
-      cy.get("body > main > article h6")
+    cy.get("body > main > article h6")
       .should("have.class", "text-center", "pb24")
       .should("contain", "Your feedback is already part of the comment.");
 
-      // From e2e_project/cypress/support/helpers.
+    // From e2e_project/cypress/support/helpers.
     cy.djcx.testDefCommentBox("main div.central-column > div.djcx");
 
     // Check that there is a div#cm-reactions-3 with three divs inside.
     // Each div inside .active-reactions corresponds to a reaction.
     // There were already two (like and heart).
-    cy.get("#cm-reactions-3 > div.active-reactions > div")
+    cy.get("#cm-reactions-3 > div.active-reactions > div.tip-container")
       .should("have.length", 3);
 
     // Check that the reaction Smile has a tooltip with the expected text.
     cy.get("#cm-reactions-3 > div.active-reactions")
-      .find("div[data-reaction='S'] div.tooltip")
-      .should("have.length", "1")
-      .should("contain", "Isabel Azul gave a Smile");
+      .find("div[data-reaction='S']")
+      .should("have.length", 1)
+      .siblings(".tooltip")
+      .should("contain", "Isabel Azul");
 
     // Check that the reaction Smile has a span.smaller with a text '1'.
     cy.get("#cm-reactions-3 > div.active-reactions div[data-reaction='S']")
@@ -111,7 +112,9 @@ describe("Test /17-def-dark--react-to-comment", () => {
 
     // ------------------------------------------
     // Revert the feedback back.
-    cy.get("a[data-djcx='reactions-panel']").click();
+    cy.get("div.reactions-block a")
+      .should("have.text", "React")
+      .click();
 
     // After clicking, the user is redirected to the /react/ feedback.
     console.log("location.pathname:", cy.location("pathname"));

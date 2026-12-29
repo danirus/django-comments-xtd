@@ -80,7 +80,7 @@ describe("Test /07-def-dark--reply-ii", () => {
       .get("div.comment")
       .get("div.feedback")
       .get("div.active-reactions")
-      .get("div.reaction:first-child span.smaller")
+      .get("div.tip-container:first-child div.reaction span.smaller")
       .should("have.text", "5");
 
     cy.get("div.djcx div.thread-group")
@@ -88,7 +88,7 @@ describe("Test /07-def-dark--reply-ii", () => {
       .get("div.comment")
       .get("div.feedback")
       .get("div.active-reactions")
-      .get("div.reaction:first-child span.emoji")
+      .get("div.tip-container:first-child div.reaction span.emoji")
       .should("have.text", "👍");
 
     cy.get("div.djcx div.thread-group")
@@ -96,8 +96,9 @@ describe("Test /07-def-dark--reply-ii", () => {
       .get("div.comment")
       .get("div.feedback")
       .get("div.active-reactions")
-      .get("div.reaction:first-child > div")
-      .should("have.class", "tooltip");
+      .get("div.tip-container:first-child div.reaction")
+      .siblings(".tooltip")
+      .should("have.length", 1);
   });
 
   it("contains 2 heart reactions", () => {
@@ -106,7 +107,7 @@ describe("Test /07-def-dark--reply-ii", () => {
       .get("div.comment")
       .get("div.feedback")
       .get("div.active-reactions")
-      .get("div.reaction:last-child span.smaller")
+      .get("div.tip-container:last-child div.reaction span.smaller")
       .should("have.text", "2");
 
     cy.get("div.djcx div.thread-group")
@@ -114,7 +115,7 @@ describe("Test /07-def-dark--reply-ii", () => {
       .get("div.comment")
       .get("div.feedback")
       .get("div.active-reactions")
-      .get("div.reaction:last-child span.emoji")
+      .get("div.tip-container:last-child div.reaction span.emoji")
       .should("have.text", "❤️");
 
     cy.get("div.djcx div.thread-group")
@@ -122,7 +123,8 @@ describe("Test /07-def-dark--reply-ii", () => {
       .get("div.comment")
       .get("div.feedback")
       .get("div.active-reactions")
-      .get("div.reaction:last-child > div")
-      .should("have.class", "tooltip");
+      .get("div.tip-container:last-child div.reaction")
+      .siblings(".tooltip")
+      .should("have.length", 1);
   });
 });

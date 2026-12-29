@@ -1,5 +1,6 @@
 {% extends "comments/base.html" %}
 {% load i18n %}
+{% load static %}
 {% load comments %}
 {% load comments_xtd %}
 
@@ -13,14 +14,15 @@
       <h6 class="text-center pb24">{% trans "Comment sent to:" %}<br/><a href="{{ comment.content_object.get_absolute_url }}">{{ comment.content_object }}</a></h6>
     </div>
     <div class="central-column">
-      <div class="djcx pb32">
+      <div class="djcx pb32" data-djcx="config" {% render_xtdcomment_config for comment.content_object %}>
         {% include "comments/comment.html" with max_thread_level=0 %}
 
         <section>
           <h6 class="text-center">{% if user_flagged %}{% trans "Click on the remove button to no longer mark the comment as inappropriate." %}{% else %}{% trans "Click on the flag button to mark the following comment as inappropriate." %}{% endif %}</h6>
           <form action="." method="post">
             {% csrf_token %}
-            <input type="hidden" name="next" value="{% if next %}{{ next }}{% else %}{{ comment.get_absolute_url }}{% endif %}"/>
+            {% if next %}<input type="hidden" name="next" value="{{ next }}"/>
+            {% endif %}
             <div class="inline-centered text-center">
               <button type="submit" class="primary" name="submit" value="flag">{% if user_flagged %}{% trans "remove flag" %}{% else %}{% trans "flag" %}{% endif %}</button>
               <a class="btn secondary" href="{% get_comment_permalink comment %}">{% trans "cancel" %}</a>
@@ -31,4 +33,8 @@
     </div>
   </article>
 </main>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module" src="{% static 'django_comments_xtd/js/djcx.min.js' %}"></script>
 {% endblock %}

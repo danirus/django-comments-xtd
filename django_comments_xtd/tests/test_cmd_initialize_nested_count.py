@@ -7,6 +7,7 @@ from django.test import TestCase
 from django.utils.connection import ConnectionDoesNotExist
 
 from django_comments_xtd.models import XtdComment
+
 from django_comments_xtd.tests.models import Article
 from django_comments_xtd.tests.test_models import (
     thread_test_step_1,

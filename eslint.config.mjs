@@ -55,6 +55,7 @@ unicorn.configs.recommended,
 
     "object-curly-spacing": "off",
     "unicorn/expiring-todo-comments": "off",
+    "unicorn/no-negated-condition": "off",
     "unicorn/prefer-module": "off",
     "unicorn/prefer-query-selector": "off",
     "unicorn/prefer-spread": "off",

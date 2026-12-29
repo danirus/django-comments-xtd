@@ -1,11 +1,13 @@
 from unittest.mock import patch
 
-import django_comments
 from django.contrib.sites.models import Site
 from django.test import TestCase
 
+import django_comments
+
 from django_comments_xtd.forms import XtdCommentForm
 from django_comments_xtd.models import TmpXtdComment, XtdComment
+
 from django_comments_xtd.tests.models import Article
 from django_comments_xtd.tests.test_models import thread_test_step_1
 

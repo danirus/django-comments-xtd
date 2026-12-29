@@ -46,6 +46,7 @@
 
   .badge {
     display: inline-block;
+    margin: var(--djcx-badge-margin);
     padding: var(--djcx-badge-padding);
     font-size: var(--djcx-badge-font-size);
     font-weight: var(--djcx-badge-font-weight);

@@ -1,9 +1,4 @@
-import {
-  get_cookie,
-  get_flag_url,
-  get_login_url,
-  TooltipHandler
-} from "./utils.js";
+import { get_cookie, get_flag_url, get_login_url } from "./utils.js";
 
 
 export default class FlaggingHandler {
@@ -16,7 +11,7 @@ export default class FlaggingHandler {
 
     this.qs_flag = '[data-djcx-action="flag"]';
     this.on_click = this.on_click.bind(this);
-    this.tooltip_handler = new TooltipHandler(this.qs_flag);
+
     for (const el of document.querySelectorAll(this.qs_flag)) {
       el.addEventListener("click", this.on_click)
     }

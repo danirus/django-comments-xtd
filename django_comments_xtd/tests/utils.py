@@ -1,4 +1,5 @@
 from django.urls import reverse
+
 from rest_framework.test import APIRequestFactory, force_authenticate
 
 from django_comments_xtd.api.views import (

@@ -10,7 +10,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const output_file = path.resolve(
-  __dirname, '../django_comments_xtd/static/django_comments_xtd/js/djcx.js'
+  __dirname, `../django_comments_xtd/static/django_comments_xtd/js/djcx.js`
 )
 
 export default {

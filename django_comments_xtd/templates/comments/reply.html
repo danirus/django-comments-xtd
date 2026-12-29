@@ -19,69 +19,11 @@
     </div>
     <div class="central-column">
       <div
-        class="djcx pb32"
-        data-djcx="config"
-        {% if user.is_authenticated %}
-        data-djcx-react-url="{% url 'comments-xtd-react' 0 %}"
-        data-djcx-vote-url="{% url 'comments-xtd-vote' 0 %}"
-        data-djcx-flag-url="{% url 'comments-flag' 0 %}"
-        {% else %}
-        data-djcx-login-url="{% url 'login' %}"
-        {% endif %}
-        data-djcx-is-guest-user="{% if user.is_authenticated %}0{% else %}1{% endif %}"
-        data-djcx-is-input-allowed="{% if comments_input_allowed %}1{% else %}0{% endif %}"
-        data-djcx-flagging-enabled="{% if comments_flagging_enabled %}1{% else %}0{% endif %}"
-        data-djcx-reacting-enabled="{% if comments_reacting_enabled %}1{% else %}0{% endif %}"
-        data-djcx-voting-enabled="{% if comments_voting_enabled %}1{% else %}0{% endif %}"
-      >
+        class="djcx pb32" data-djcx="config" {% render_xtdcomment_config for form.target_object %}>
         <div class="cmthread cmthread--narrow cmthread--l0">
           <span class="vline"></span>
           <div class="thread-group">
-            <div id="c{{ comment.id }}" class="comment-box">
-              <div class="comment comment--in-thread">
-                <div class="header">
-                  <div>
-                    {% if not comment.is_removed and comments_voting_enabled and comment.level == 0 %}
-                      <div class="inline-block" id="cm-votes-{{ comment.id }}">
-                        {% include "comments/comment_votes.html" %}
-                      </div>
-                      &sdot;
-                    {% endif %}
-                    {% if comment.url and not comment.is_removed %}
-                      <a href="{{ comment.url }}" target="_new">{{ comment.name }}</a>
-                    {% else %}
-                      {{ comment.name }}
-                    {% endif %}
-                    &sdot;
-                    <span class="muted">{{ comment.submit_date }}</span>
-                    <a class="permalink" title="comment permalink" href="{% get_comment_permalink comment %}">¶</a>
-                  </div>
-                  {% if not comment.is_removed and comments_flagging_enabled and comments_input_allowed %}
-                    <div id="cm-flags-{{ comment.id }}">
-                      {% include "comments/comment_flags.html" %}
-                    </div>
-                  {% endif %}
-                </div>
-                <div class="body body-bordered">
-                  {{ comment.comment|linebreaks|escape }}
-                </div>
-                <div id="cm-feedback-{{ comment.id }}" class="feedback feedback-bordered">
-                  {% if not comment.is_removed and comments_reacting_enabled %}
-                    {% include "comments/comment_reactions.html" %}
-                    {% if comments_input_allowed %}
-                      <div class="inline-block sepseq">
-                        <a data-djcx="reactions-panel" data-comment="{{ comment.id }}" class="small" data-user-auth="{{ user.is_authenticated }}" href="{% url 'comments-xtd-react' comment.id %}#{{ anchor }}" {% if not user.is_authenticated %}data-login-next="{% get_comment_permalink comment %}"{% endif %}>{% trans "React" %}</a>
-                      </div>
-                    {% endif %}
-                  {% endif %}
-                  {% if comment.nested_count and not comment.is_removed %}
-                    <div class="inline-block">
-                      <span id="comment-{{ comment.id}}-replies" data-djcx="nreplies" data-comment="{{ comment.id }}" class="small">{% blocktrans count replies=comment.nested_count %}One reply{% plural %}{{ replies }} replies{% endblocktrans %}</span>
-                    </div>
-                  {% endif %}
-                </div>
-              </div>
-            </div>
+            {% include "comments/comment.html" %}
 
             <div class="reply-box">
               <div class="hline-l0"></div>
@@ -97,12 +39,6 @@
     </div>
   </article>
 </main>
-{% endblock %}
-
-{% block extra_html %}
-<div class="djcx">
-  {% render_comment_reactions_panel_template %}
-</div>
 {% endblock %}
 
 {% block extra_js %}

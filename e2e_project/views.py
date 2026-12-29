@@ -26,7 +26,7 @@ from django_comments_xtd.views import (
 )
 
 from shared.users.decorators import not_authenticated
-from prose.models import ArticleCommentsL0, ArticleCommentsL1
+from prose.models import ArticleCommentsL0, ArticleCommentsL1, TaleCommentsL0
 from prose.views import ProseDetailView
 
 
@@ -69,21 +69,21 @@ def prose_v(model_name, slug):
 
 @method_decorator([not_authenticated], name="dispatch")
 class FormJsView(ProseDetailView):
-    model = ArticleCommentsL0
+    model = TaleCommentsL0
     template_name = "form_js_test.html"
 
     def get_object(self, *args, **kwargs):
-        return ArticleCommentsL0.objects.get(slug="force-form-js")
+        return TaleCommentsL0.objects.get(slug="force-form-js")
 
 
 class BadFormView(ProseDetailView):
     """Force a bad form by removing a required security form field."""
 
-    model = ArticleCommentsL0
+    model = TaleCommentsL0
     template_name = "bad_form_test.html"
 
     def get_object(self, *args, **kwargs):
-        return ArticleCommentsL0.objects.get(slug="force-bad-form")
+        return TaleCommentsL0.objects.get(slug="force-bad-form")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -168,11 +168,11 @@ djc_signals.comment_will_be_posted.connect(on_comment_will_be_posted)
 
 @method_decorator([login_required], name="dispatch")
 class ModeratedJsView(ProseDetailView):
-    model = ArticleCommentsL0
+    model = TaleCommentsL0
     template_name = "moderated_js_test.html"
 
     def get_object(self, *args, **kwargs):
-        obj = ArticleCommentsL0.objects.get(slug="force-moderated-js")
+        obj = TaleCommentsL0.objects.get(slug="force-moderated-js")
         # A bit of housekeeping: delete previous comments.
         ct = ContentType.objects.get_for_model(obj)
         prev = XtdComment.objects.filter(content_type=ct, object_pk=obj.pk)
@@ -218,11 +218,11 @@ class PostedView(TemplateView):
 
 @method_decorator([not_authenticated], name="dispatch")
 class PostedJsView(ProseDetailView):
-    model = ArticleCommentsL0
+    model = TaleCommentsL0
     template_name = "posted_js_test.html"
 
     def get_object(self, *args, **kwargs):
-        return ArticleCommentsL0.objects.get(slug="force-posted-js")
+        return TaleCommentsL0.objects.get(slug="force-posted-js")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -242,11 +242,11 @@ class PostedJsView(ProseDetailView):
 
 @method_decorator([login_required], name="dispatch")
 class PublishedJsView(ProseDetailView):
-    model = ArticleCommentsL0
+    model = TaleCommentsL0
     template_name = "posted_js_test.html"
 
     def get_object(self, *args, **kwargs):
-        obj = ArticleCommentsL0.objects.get(slug="force-published-js")
+        obj = TaleCommentsL0.objects.get(slug="force-published-js")
         # A bit of housekeeping: delete previous comments.
         ct = ContentType.objects.get_for_model(obj)
         prev = XtdComment.objects.filter(content_type=ct, object_pk=obj.pk)

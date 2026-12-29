@@ -76,6 +76,8 @@ COMMENTS_XTD_APP_MODEL_CONFIG = {
         "comments_reacting_enabled": False,
         # Whether to allow users to vote on comments.
         "comments_voting_enabled": False,
+        # Whether to send comments, reactions and votes using JavaScript.
+        "frontend_plugin_enabled": False,
         # It has preference over COMMENTS_XTD_DEFAULT_MAX_THREAD_LEVEL.
         "max_thread_level": 0,
         # It has preference over COMMENTS_XTD_DEFAULT_LIST_ORDER.

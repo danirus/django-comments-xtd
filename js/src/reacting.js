@@ -13,9 +13,6 @@ function init_reacting(cfg) {
     cfg.querySelectorAll("div").length > 0
   ) {
     globalThis.djcx.reaction_handler = new ReactionHandler(cfg);
-    window.addEventListener("beforeunload", (_) => {
-      globalThis.djcx.reaction_handler.remove_event_listeners();
-    });
   }
 }
 

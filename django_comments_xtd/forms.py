@@ -4,6 +4,7 @@ from django.contrib.contenttypes.models import ContentType
 from django.utils import timezone
 from django.utils.encoding import force_str
 from django.utils.translation import gettext_lazy as _
+
 from django_comments.forms import CommentForm
 
 from django_comments_xtd.conf import settings

@@ -29,6 +29,7 @@ from django.views.decorators.csrf import csrf_protect
 from django.views.defaults import bad_request
 from django.views.generic import DetailView, ListView, RedirectView
 from django.views.generic.edit import FormView
+
 from django_comments import signals as djc_signals
 from django_comments.models import CommentFlag
 from django_comments.views.comments import CommentPostBadRequest
@@ -37,10 +38,10 @@ from django_comments_xtd import (
     get_form,
     get_model,
     get_reaction_enum,
+    signals as djcx_signals,
     signed,
     utils,
 )
-from django_comments_xtd import signals as djcx_signals
 from django_comments_xtd.conf import settings
 from django_comments_xtd.models import (
     CommentReaction,
@@ -379,8 +380,10 @@ class JsonResponseMixin:
         html = loader.render_to_string(template_list, context, self.request)
         json_context = {
             "html": html.strip(),
-            "reply_to": self.request.POST.get("reply_to", "0"),
+            "reply_to": int(self.request.POST.get("reply_to", "0")),
         }
+        if "comment" in context:
+            json_context["comment_id"] = context["comment"].id
         if "field_focus" in context:
             json_context.update({"field_focus": context["field_focus"]})
         return http.JsonResponse(json_context, status=status)
@@ -803,9 +806,11 @@ class FlagCommentView(SingleCommentView):
     template_alias = "flag"
     template_alias_js = "flag_js"
     context_object_name = "comment"
+    skip_done = settings.COMMENTS_XTD_SKIP_DONE_VIEWS
 
     def perform_flag(self):
         created = False
+        operation = None  # 'add' or 'del' a reaction.
 
         flag_qs = CommentFlag.objects.filter(
             comment=self.object,
@@ -816,12 +821,14 @@ class FlagCommentView(SingleCommentView):
         if flag_qs.count() == 1:
             flag_qs.delete()
             flag = None
+            operation = "del"
         else:
             flag, created = CommentFlag.objects.get_or_create(
                 comment=self.object,
                 user=self.request.user,
                 flag=CommentFlag.SUGGEST_REMOVAL,
             )
+            operation = "add"
 
         djc_signals.comment_was_flagged.send(
             sender=self.object.__class__,
@@ -830,6 +837,7 @@ class FlagCommentView(SingleCommentView):
             created=created,
             request=self.request,
         )
+        return created, operation
 
     def get(self, request, comment_id, next=None):
         self.object = self.get_object(comment_id)
@@ -845,19 +853,41 @@ class FlagCommentView(SingleCommentView):
 
     def post(self, request, comment_id, next=None):
         self.object = self.get_object(comment_id)
-        self.perform_flag()
+
+        with transaction.atomic():
+            created, operation = self.perform_flag()
 
         if request.META.get("HTTP_X_REQUESTED_WITH") == "XMLHttpRequest":
             self.is_ajax = True
             template_list = self.get_template_names()
             context = self.get_context_data()
-            status = 200
+            status = 201 if created else 200
             return self.json_response(template_list, context, status)
+
+        if next is None and self.skip_done:
+            next = self.object.get_absolute_url()
 
         next_redirect_url = self.get_next_redirect_url(
             next or "comments-flag-done", c=self.object.pk
         )
+        request.session["operation"] = operation
         return http.HttpResponseRedirect(next_redirect_url)
+
+
+@method_decorator([csrf_protect, login_required], name="dispatch")
+class FlagCommentDoneView(SingleCommentView):
+    http_method_names = ["get"]
+    check_option = "comments_flagging_enabled"
+    template_alias = "flagged"
+    context_object_name = "comment"
+
+    def get(self, request):
+        comment_id = request.GET.get("c", None)
+        self.object = self.get_object(comment_id)
+        context = self.get_context_data(
+            object=self.object, operation=request.session.get("operation")
+        )
+        return self.render_to_response(context)
 
 
 @method_decorator([csrf_protect, login_required], name="dispatch")
@@ -947,7 +977,7 @@ class ReactToCommentView(SingleCommentView):
             next or "comments-xtd-react-done",
             c=self.object.pk,
         )
-        request.session["reaction_op"] = operation
+        request.session["operation"] = operation
         return http.HttpResponseRedirect(next_redirect_url)
 
 
@@ -962,7 +992,7 @@ class ReactToCommentDoneView(SingleCommentView):
         comment_id = request.GET.get("c", None)
         self.object = self.get_object(comment_id)
         context = self.get_context_data(
-            object=self.object, operation=request.session.get("reaction_op")
+            object=self.object, operation=request.session.get("operation")
         )
         return self.render_to_response(context)
 

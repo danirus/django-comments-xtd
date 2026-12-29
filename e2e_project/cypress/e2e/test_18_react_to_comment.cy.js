@@ -77,14 +77,15 @@ describe("Test /18-def-dark--react-to-comment", () => {
     // Check that there is a div#cm-reactions-3 with three divs inside.
     // Each div inside .active-reactions corresponds to a reaction.
     // There were already two (like and heart).
-    cy.get("#cm-reactions-3 > div.active-reactions > div")
+    cy.get("#cm-reactions-3 > div.active-reactions > div.tip-container")
       .should("have.length", 3);
 
     // Check that the reaction Smile has a tooltip with the expected text.
     cy.get("#cm-reactions-3 > div.active-reactions")
-      .find("div[data-reaction='R'] div.tooltip")
+      .find("div[data-reaction='R']")
+      .siblings(".tooltip")
       .should("have.length", "1")
-      .should("contain", "Isabel Azul gave a Rocket");
+      .should("contain", "Isabel Azul");
 
     // Check that the reaction Smile has a span.smaller with a text '1'.
     cy.get("#cm-reactions-3 > div.active-reactions div[data-reaction='R']")
@@ -105,7 +106,9 @@ describe("Test /18-def-dark--react-to-comment", () => {
     // variable is empty, and therefore, after clicking on the 'rocket'
     // we will be redirected to the "reacted.html" template.
     //
-    cy.get("a[data-djcx='reactions-panel']").click();
+    cy.get("div.reactions-block a")
+      .should("have.text", "React")
+      .click();
 
     // After clicking, the user is redirected to the /react/ feedback.
     console.log("location.pathname:", cy.location("pathname"));

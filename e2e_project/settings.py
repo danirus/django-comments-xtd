@@ -9,7 +9,7 @@ INTERNAL_IPS = ["127.0.0.1"]
 ADMINS = (("Alice Bloggs", "alice@example.com"),)
 MANAGERS = ADMINS
 
-ALLOWED_HOSTS = ["localhost"]
+ALLOWED_HOSTS = ["localhost", "*"]
 
 INTERNAL_IPS = ["127.0.0.1"]
 
@@ -186,6 +186,7 @@ COMMENTS_XTD_APP_MODEL_CONFIG = {
         "comments_flagging_enabled": True,
         "comments_reacting_enabled": True,
         "comments_voting_enabled": True,
+        "frontend_plugin_enabled": True,
         "list_order": ("-thread__score", "thread__id", "order"),
     },
     "prose.articlecommentsl0": {
@@ -193,6 +194,7 @@ COMMENTS_XTD_APP_MODEL_CONFIG = {
         "comments_flagging_enabled": False,
         "comments_reacting_enabled": False,
         "comments_voting_enabled": False,
+        "frontend_plugin_enabled": False,
         "list_order": ("thread__id", "order"),
     },
     "prose.articlecommentsl1": {
@@ -200,6 +202,7 @@ COMMENTS_XTD_APP_MODEL_CONFIG = {
         "comments_flagging_enabled": False,
         "comments_reacting_enabled": False,
         "comments_voting_enabled": False,
+        "frontend_plugin_enabled": False,
         "list_order": ("thread__id", "order"),
     },
     "prose.articlecommentsl2": {
@@ -207,6 +210,7 @@ COMMENTS_XTD_APP_MODEL_CONFIG = {
         "comments_flagging_enabled": False,
         "comments_reacting_enabled": False,
         "comments_voting_enabled": False,
+        "frontend_plugin_enabled": False,
         "list_order": ("thread__id", "order"),
     },
     "prose.articlecommentsl3": {
@@ -214,16 +218,34 @@ COMMENTS_XTD_APP_MODEL_CONFIG = {
         "comments_flagging_enabled": False,
         "comments_reacting_enabled": False,
         "comments_voting_enabled": False,
+        "frontend_plugin_enabled": False,
         "list_order": ("thread__id", "order"),
     },
-    "prose.storycommentsl1": {"max_thread_level": 1},
+    "prose.storycommentsl0": {
+        "max_thread_level": 0,
+        "frontend_plugin_enabled": False,
+    },
+    "prose.storycommentsl1": {
+        "max_thread_level": 1,
+        "frontend_plugin_enabled": False,
+    },
     "prose.storycommentsl2": {
         "max_thread_level": 2,
+        "frontend_plugin_enabled": False,
     },
-    "prose.storycommentsl3": {"max_thread_level": 3},
-    "prose.talecommentsl1": {"max_thread_level": 1},
-    "prose.talecommentsl2": {"max_thread_level": 2},
-    "prose.talecommentsl3": {"max_thread_level": 3},
+    "prose.storycommentsl3": {
+        "max_thread_level": 3,
+        "frontend_plugin_enabled": False,
+    },
+    "prose.talecommentsl1": {
+        "max_thread_level": 1,
+    },
+    "prose.talecommentsl2": {
+        "max_thread_level": 2,
+    },
+    "prose.talecommentsl3": {
+        "max_thread_level": 3,
+    },
 }
 
 # How many users are listed when hovering a reaction.

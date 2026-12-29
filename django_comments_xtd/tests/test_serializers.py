@@ -1,15 +1,17 @@
+# ruff: noqa: N802
 import json
 from datetime import datetime
 from unittest.mock import Mock, patch
 
-import django_comments
-import pytest
-import pytz
 from django.contrib.auth.models import AnonymousUser, User
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.sites.models import Site
 from django.test import TestCase
 from django.urls import reverse
+
+import django_comments
+import pytest
+import pytz
 from django_comments.moderation import CommentModerator
 from django_comments.signals import comment_will_be_posted
 from rest_framework.test import APIClient
@@ -25,6 +27,7 @@ from django_comments_xtd.conf import settings
 from django_comments_xtd.models import XtdComment
 from django_comments_xtd.moderation import moderator
 from django_comments_xtd.signals import should_request_be_authorized
+
 from django_comments_xtd.tests.models import (
     Article,
     Diary,
@@ -513,7 +516,7 @@ def test_ReadCommentSerializer_get_flags(a_comments_flag):
 
 @pytest.mark.django_db
 def test_ReadCommentSerializer_get_comment__is_removed(
-    an_articles_comment_removed
+    an_articles_comment_removed,
 ):
     context = {"request": None}
     ser = ReadCommentSerializer(an_articles_comment_removed, context=context)

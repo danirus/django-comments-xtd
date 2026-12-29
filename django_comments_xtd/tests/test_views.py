@@ -1,11 +1,10 @@
+# ruff: noqa: N802
 import random
 import re
 import string
 from datetime import datetime
 from unittest.mock import patch
 
-import django_comments
-import pytest
 from django.contrib.auth.models import AnonymousUser, User
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.sites.models import Site
@@ -13,9 +12,13 @@ from django.http import Http404
 from django.test import RequestFactory, TestCase
 from django.urls import reverse
 
+import django_comments
+import pytest
+
 from django_comments_xtd import signals, signed, views
 from django_comments_xtd.conf import settings
 from django_comments_xtd.models import TmpXtdComment, XtdComment
+
 from django_comments_xtd.tests.models import Article, Diary
 
 request_factory = RequestFactory()

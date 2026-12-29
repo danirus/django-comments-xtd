@@ -1,0 +1,6 @@
+{% load i18n %}
+<div class="reactions-panel-tooltip">
+  <h3 class="title">{% trans "Pick your reaction" %}</h3>
+  <p>{% for item in reactions %}<button data-title="{{ item.label }}" data-code="{{ item.value }}" class="emoji {% if item in user_reactions %}active{% endif %}">{{ item.icon }}</button>{% if forloop.counter == break_every %}<br/>{% endif %}{% endfor %}</p>
+  <div class="arrow"></div>
+</div>

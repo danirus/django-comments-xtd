@@ -1,9 +1,12 @@
+# ruff: noqa: N802
 from unittest.mock import Mock
 
-import pytest
 from django.contrib.contenttypes.models import ContentType
 
+import pytest
+
 from django_comments_xtd import utils
+
 from django_comments_xtd.tests import models
 
 
@@ -51,6 +54,7 @@ only_def_cfg = {
         "comments_flagging_enabled": True,
         "comments_voting_enabled": True,
         "comments_reacting_enabled": True,
+        "frontend_plugin_enabled": False,
         "max_thread_level": 1,
         "list_order": ("-thread__id", "order"),
     }
@@ -115,6 +119,7 @@ def test_get_app_model_config_without_args():
         "comments_flagging_enabled": True,
         "comments_reacting_enabled": False,
         "comments_voting_enabled": False,
+        "frontend_plugin_enabled": False,
         "max_thread_level": 0,
         "list_order": ("thread__id", "order"),
     }
@@ -138,6 +143,7 @@ default_and_article_cfg = {
         "comments_flagging_enabled": True,
         "comments_reacting_enabled": True,
         "comments_voting_enabled": True,
+        "frontend_plugin_enabled": False,
         "max_thread_level": 0,
         "list_order": ("thread__id", "order"),
     },

@@ -1,9 +1,8 @@
+# ruff: noqa: N802
 import json
 from datetime import datetime
 from unittest.mock import patch
 
-import django_comments
-import pytest
 from django.contrib.auth.models import User
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.sites.models import Site
@@ -11,6 +10,9 @@ from django.db.models.signals import pre_save
 from django.test import TestCase as DjangoTestCase
 from django.urls import reverse
 from django.utils.text import slugify
+
+import django_comments
+import pytest
 from rest_framework import status
 from rest_framework.test import (
     APIRequestFactory,
@@ -25,6 +27,7 @@ from django_comments_xtd.models import (
     CommentFlag,
     publish_or_withhold_on_pre_save,
 )
+
 from django_comments_xtd.tests import views as tviews
 from django_comments_xtd.tests.models import Article, MyComment
 from django_comments_xtd.tests.test_models import (

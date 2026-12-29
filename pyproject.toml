@@ -67,6 +67,11 @@ omit = [
     "django_comments_xtd/tests/*",
 ]
 
+[tool.pytest.ini-options]
+addopts = "--create-db"
+django_find_project = false
+python_files = "test_*.py"
+
 [tool.setuptools.packages.find]
 where = ["."]
 exclude = ["docs", "example", "node_modules"]
@@ -75,7 +80,7 @@ exclude = ["docs", "example", "node_modules"]
 version = { attr = "django_comments_xtd.get_version" }
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py312"
 exclude = [
     "docs/",
     "venv/",
@@ -87,12 +92,14 @@ exclude = [
 line-length = 80
 
 [tool.ruff.lint]
+select = ["I", "F"]
 extend-select = [
     "B",  # flake8-bugbear
     "C4", # flake8-comprehensions
     # "FURB",# refurb (modernising code)
-    "I",    # isort
     "ICN",  # flake8-import-conventions
+    "ISC",  # flake8-implicit-str-concat
+    "N",    # pep8-naming
     "PERF", # perflint (performance anti-patterns)
     "PGH",  # pygrep-hooks
     "PIE",  # flake8-pie
@@ -103,7 +110,20 @@ extend-select = [
     "T20",  # flake8-print
 ]
 
-[tool.pytest]
-addopts = "--create-db"
-django_find_project = false
-python_files = "test_*.py"
+[tool.ruff.lint.isort.sections]
+django = ["django"]
+testing = ["django_comments_xtd.tests"]
+
+[tool.ruff.lint.isort]
+# https://docs.astral.sh/ruff/settings/#lintisort
+combine-as-imports = true
+section-order = [
+    "future",
+    "standard-library",
+    "django",
+    "third-party",
+    "first-party",
+    "local-folder",
+    "testing"
+]
+known-local-folder = ["django_comments_xtd"]

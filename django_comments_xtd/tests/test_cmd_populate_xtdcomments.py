@@ -2,10 +2,11 @@
 from datetime import datetime
 from io import StringIO
 
-import pytest
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.sites.models import Site
 from django.core.management import call_command
+
+import pytest
 from django_comments.models import Comment
 
 from django_comments_xtd.models import XtdComment

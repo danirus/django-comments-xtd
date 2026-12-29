@@ -14,13 +14,16 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils.module_loading import import_string
 from django.utils.safestring import mark_safe
+
 from django_comments.templatetags.comments import (
     BaseCommentNode,
     RenderCommentFormNode,
 )
 
-from django_comments_xtd import get_model as get_comment_model
-from django_comments_xtd import get_reaction_enum
+from django_comments_xtd import (
+    get_model as get_comment_model,
+    get_reaction_enum,
+)
 from django_comments_xtd.conf import settings
 from django_comments_xtd.templating import get_template_list
 from django_comments_xtd.utils import (
@@ -199,6 +202,8 @@ class RenderXtdCommentListNode(XtdCommentListNode):
 @register.tag
 def render_xtdcomment_list(parser, token):
     """
+    TODO: get rid of the force_this_that option.
+
     Renders the comment list (as returned by ``{% get_xtdcomment_list %}``)
     through the ``comments/list.html`` templates.
 
@@ -722,8 +727,8 @@ class GetUserReactionsNode(template.Node):
 def get_user_reactions(parser, token):
     """
     Gets logged in user's reactions for the given comment or an empty char
-    if there is no user logged in or the user did not vote for the given
-    comment.
+    if there is no user logged in or the user did not gave feedback for
+    the given comment.
 
     Syntax::
 
@@ -796,23 +801,44 @@ def get_user_vote(parser, token):
 
 
 # ----------------------------------------------------------------------
-class RenderCommentReactionsPanelTemplate(template.Node):
+class RenderReactionsPanel(template.Node):
+    def __init__(self, user_reactions):
+        self.user_reactions = template.Variable(user_reactions)
+
     def render(self, context):
-        enums_details = [
-            (enum.value, enum.label, enum.icon) for enum in get_reaction_enum()
-        ]
         context = {
-            "enums_details": enums_details,
+            "reactions": get_reaction_enum(),
+            "user_reactions": self.user_reactions.resolve(context),
             "break_every": settings.COMMENTS_XTD_REACTIONS_ROW_LENGTH,
         }
-        template_list = get_template_list("reactions_panel")
-        htmlstr = render_to_string(template_list, context)
+        template_search_list = get_template_list("reactions_panel")
+        htmlstr = render_to_string(template_search_list, context)
         return htmlstr
 
 
 @register.tag
-def render_comment_reactions_panel_template(parser, token):
-    return RenderCommentReactionsPanelTemplate()
+def render_reactions_panel(parser, token):
+    """
+    Renders template with reactions panel content for the tooltip.
+
+    Example usage::
+
+        {% render_reactions_panel user_reactions %}
+
+    Argument `user_reactions` is a list with `ReactionEnum` items, it
+    contains a user's reactions to a comment. The template displays a button
+    per each reaction returned from get_comment_reactions_enum().
+    Each reaction that is already in the `user_reactions` list is marked as
+    already clicked. Used within the `comment.html` template.
+    """
+    try:
+        _, args = token.contents.split(None, 1)
+    except ValueError as err:
+        raise template.TemplateSyntaxError(
+            f"{(token.contents.split()[0])!r} tag requires argument"
+        ) from err
+    user_reactions = args
+    return RenderReactionsPanel(user_reactions)
 
 
 # ----------------------------------------------------------------------
@@ -834,9 +860,7 @@ def get_emails_gravatar(email, config="48,identicon"):
     url = f"//www.gravatar.com/avatar/{digest}?{sparam}&d={gravatar_type}"
 
     return mark_safe(
-        f'<img src="{url}"'
-        f' height="{size_number}"'
-        f' width="{size_number}">'
+        f'<img src="{url}" height="{size_number}" width="{size_number}">'
     )
 
 
@@ -844,3 +868,60 @@ def get_emails_gravatar(email, config="48,identicon"):
 def get_comments_gravatar(comment, config="48,identicon"):
     email = comment.user.email if comment.user else comment.user_email
     return get_emails_gravatar(email, config)
+
+
+# ----------------------------------------------------------------------
+class RenderXtdCommentConfigNode(BaseCommentNode):
+    @classmethod
+    def handle_token(cls, parser, token):
+        tokens = token.split_contents()
+        if tokens[1] != "for":
+            raise template.TemplateSyntaxError(
+                f"Second argument in {tokens[0]!r} tag must be 'for'"
+            )
+        # {% render_xtdcomment_config for obj %}
+        if len(tokens) == 3:
+            return cls(object_expr=parser.compile_filter(tokens[2]))
+        # {% render_xtdcomment_config for app.models pk %}
+        elif len(tokens) == 4:
+            return cls(
+                ctype=BaseCommentNode.lookup_content_type(tokens[2], tokens[0]),
+                object_pk_expr=parser.compile_filter(tokens[3]),
+            )
+
+    def render(self, context):
+        ctype, object_pk = self.get_target_ctype_pk(context)
+        if not object_pk:
+            return ""
+        flat_ctx = context.flatten()
+
+        template_search_list = get_template_list(
+            "config_attributes",
+            app_label=ctype.app_label,
+            model=ctype.model,
+        )
+        options = get_app_model_config(content_type=ctype)
+        check_input_allowed_str = options.pop("check_input_allowed")
+        check_func = import_string(check_input_allowed_str)
+        target_obj = ctype.get_object_for_this_type(pk=object_pk)
+        options["comments_input_allowed"] = check_func(target_obj)
+
+        flat_ctx.update(options)
+        return render_to_string(template_search_list, flat_ctx)
+
+
+@register.tag
+def render_xtdcomment_config(parser, token):
+    """
+    Renders the HTML attributes required by the JavaScript plugin.
+
+    Syntax::
+
+        {% render_xtdcomment_config for [object] %}
+        {% render_xtdcomment_config for [app].[model] [object_id] %}
+
+    Example usage::
+
+        {% render_xtdcomment_config for object %}
+    """
+    return RenderXtdCommentConfigNode.handle_token(parser, token)

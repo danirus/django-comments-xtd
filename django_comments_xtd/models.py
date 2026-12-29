@@ -10,6 +10,7 @@ from django.db.transaction import atomic
 from django.urls import reverse
 from django.utils.encoding import force_str
 from django.utils.translation import gettext_lazy as _
+
 from django_comments.managers import CommentManager
 from django_comments.models import Comment, CommentFlag
 

@@ -1,15 +1,16 @@
-# ruff:noqa: N802
-from datetime import datetime
-
-import django_comments
+# ruff: noqa: N802
 from django.contrib.auth.models import AnonymousUser, User
 from django.test import TestCase
+from django.utils import timezone
+
+import django_comments
 
 from django_comments_xtd import (
     get_model,
     get_reaction_enum,
 )
 from django_comments_xtd.models import CommentReaction
+
 from django_comments_xtd.tests.models import Article, Diary
 from django_comments_xtd.tests.test_views import (
     post_article_comment,
@@ -23,7 +24,7 @@ class HTTPMethodsNotAllowedTests(TestCase):
         diary_entry = Diary.objects.create(
             body="What I did in October...",
             allow_comments=True,
-            publish=datetime.now(),
+            publish=timezone.now(),
         )
         form = django_comments.get_form()(diary_entry)
         self.user = User.objects.create_user("bob", "bob@example.com", "pwd")
@@ -69,7 +70,7 @@ class AllowedCommentReactionTests(TestCase):
         diary_entry = Diary.objects.create(
             body="What I did in October...",
             allow_comments=True,
-            publish=datetime.now(),
+            publish=timezone.now(),
         )
         form = django_comments.get_form()(diary_entry)
         self.user = User.objects.create_user("bob", "bob@example.com", "pwd")
@@ -181,7 +182,7 @@ class DisallowedCommentReactionTests(TestCase):
             slug="title-article",
             body="This is the body of the article, blah blah blah...",
             allow_comments=True,
-            publish=datetime.now(),
+            publish=timezone.now(),
         )
         form = django_comments.get_form()(article_entry)
         self.user = User.objects.create_user("bob", "bob@example.com", "pwd")
@@ -238,7 +239,7 @@ class AllowedCreateReportFlagTests(TestCase):
         diary_entry = Diary.objects.create(
             body="What I did in October...",
             allow_comments=True,
-            publish=datetime.now(),
+            publish=timezone.now(),
         )
         form = django_comments.get_form()(diary_entry)
         self.user = User.objects.create_user("bob", "bob@example.com", "pwd")

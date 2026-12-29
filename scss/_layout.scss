@@ -40,6 +40,49 @@
     text-align: center;
   }
 
+  .reactions-panel-tooltip {
+    display: none;
+    width: max-content;
+    position: absolute;
+    min-width: 150px;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    margin-bottom: 0.5rem;
+
+    /* Space for arrow. */
+    background-color: var(--djcx-reactions-panel-background-color);
+    border: 1px solid var(--djcx-border-color-subtle);
+    box-shadow: var(--djcx-panel-box-shadow);
+    border-radius: var(--djcx-border-radius);
+
+    > h3 {
+      padding: .5rem .75rem;
+      margin-top: 0;
+      margin-bottom: 0;
+      font-size: var(--djcx-reactions-panel-font-size);
+      background-color: var(--djcx-reactions-panel-background-color);
+      color: #fff;
+      border-bottom: var(--djcx-reactions-panel-border-bottom);
+      border-top-left-radius: calc(.3rem - 1px);
+      border-top-right-radius: calc(.3rem - 1px);
+    }
+
+    > p {
+      margin: 0;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .arrow {
+      position: absolute;
+      background-color: var(--djcx-reactions-panel-background-color);
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+    }
+  }
+
   .comment-form {
     display: flex;
     flex-direction: column;
@@ -142,23 +185,16 @@
         padding: 1.5rem 2.5rem;
       }
     }
-
-    // &.reply-form-l0.active { border-color: var(--djcx-color-level-0); }
-    // &.reply-form-l1.active { border-color: var(--djcx-color-level-1); }
-    // &.reply-form-l2.active { border-color: var(--djcx-color-level-2); }
   }
 
-  // .comment-list {
-  //   > .level-1,
-  //   > .level-2,
-  //   > .level-3 {
-  //     margin-top: 0;
-  //   }
+  .reply-button-form {
+    display: block;
+    width: 100%;
 
-  //   &:first-child {
-  //     margin-top: 0;
-  //   }
-  // }
+    form {
+      padding: 0;
+    }
+  }
 
   .user-avatar {
     display: flex;
@@ -431,11 +467,6 @@
         transform: rotate(45deg);
       }
     }
-
-    // &:hover .tooltip {
-    //   visibility: visible;
-    //   opacity: 1;
-    // }
   }
 
   .tip-container > .reaction {

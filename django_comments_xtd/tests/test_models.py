@@ -1,11 +1,13 @@
+# ruff: noqa: N801
 from datetime import datetime
 from unittest.mock import patch
 
-import pytest
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.sites.models import Site
 from django.db.models.signals import pre_save
 from django.test import TestCase as DjangoTestCase
+
+import pytest
 
 from django_comments_xtd import get_form, get_model
 from django_comments_xtd.models import (
@@ -15,6 +17,7 @@ from django_comments_xtd.models import (
     publish_or_withhold_on_pre_save,
 )
 from django_comments_xtd.moderation import SpamModerator, moderator
+
 from django_comments_xtd.tests.models import (
     Article,
     Diary,

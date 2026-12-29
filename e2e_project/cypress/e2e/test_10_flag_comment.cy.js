@@ -53,9 +53,10 @@ describe("Test /10-def-dark--flag-comment", () => {
 
     // After flagging the user is redirected to the URL of
     // the Django object that the comment was posted to.
-    console.log("location.pathname:", cy.location("pathname"));
+    // console.log("location.pathname:", cy.location("pathname"));
     cy.url().should(
-      "contains", "/story-comments-l1/reply-to-comment/#comment-3"
+      "contains", "/comments/flagged/?c=3"
+      // "contains", "/story-comments-l1/reply-to-comment/#comment-3"
     );
 
     // Check that there is a div#cm-flags-3 with two divs inside.
@@ -84,12 +85,14 @@ describe("Test /10-def-dark--flag-comment", () => {
 
     // Check what says the tooltip next to the previous link.
     cy.get("#cm-flags-3 > div.tip-container:last-child div.tooltip")
-      .should("have.text", "You have flagged this comment as inappropriate.")
+      .should("have.text", "You have flagged this comment as inappropriate.");
 
     // Click on the link to go back to the flag url.
-    cy.get("#cm-flags-3 > div.tip-container:last-child a").click();
+    cy.get("#cm-flags-3 > div.tip-container:last-child a")
+      .focus()  // Without this, the TooltipHandler seems to confuse Cypress.
+      .click();
 
-    console.log("location.pathname:", cy.location("pathname"));
+    // console.log("location.pathname:", cy.location("pathname"));
     cy.url().should(
       "contains", "/comments/flag/3/#comment-3"
     );

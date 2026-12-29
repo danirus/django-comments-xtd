@@ -1,7 +1,6 @@
 {% load i18n %}
-{% load comments_xtd %}
 
-{% get_user_reactions for comment as user_reactions %}
+{% spaceless %}
 {% with creactions=comment.get_reactions %}
   {% if creactions.counter > 0 %}
     <div id="cm-reactions-{{ comment.id }}" class="reactions">
@@ -9,10 +8,10 @@
         {% for reaction in creactions.list %}
           {% if reaction.counter > 0 %}
             <div class="tip-container">
-              <div class="reaction" data-reaction="{{ reaction.value }}">
+              <div class="reaction" data-reaction="{{ reaction.value }}" data-comment="{{ comment.id }}">
                 {% if reaction.counter > max_users_in_tooltip %}<a href="{% url 'comments-xtd-list-reacted' comment.id reaction.value %}" class="smaller">{{ reaction.counter }}</a>{% else %}<span class="smaller">{{ reaction.counter }}</span>{% endif %}<span class="emoji">{{ reaction.icon }}</span>
               </div>
-              <div class="tooltip">{% if reaction.counter > reaction.authors|length %}{% blocktrans with authors=reaction.authors|join:", " label=reaction.label %}{{ authors }} and more gave a {{ label }}{% endblocktrans %}{% elif reaction.counter == reaction.authors|length %}{% blocktrans with authors=reaction.authors|join:", " label=reaction.label %}{{ authors }}, gave a {{ label }}{% endblocktrans %}{% endif %}
+              <div class="tooltip">{% if reaction.counter > reaction.authors|length %}{% blocktrans with authors=reaction.authors|join:", " label=reaction.label %}{{ authors }} and more{% endblocktrans %}{% elif reaction.counter == reaction.authors|length %}{% blocktrans with authors=reaction.authors|join:", " label=reaction.label %}{{ authors }}{% endblocktrans %}{% endif %}
                 <div class="arrow"></div>
               </div>
             </div>
@@ -22,3 +21,4 @@
     </div>
   {% endif %}
 {% endwith %}
+{% endspaceless %}

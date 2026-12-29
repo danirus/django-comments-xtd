@@ -51,10 +51,9 @@
 {% block extra_html %}
 <div class="djcx">
   {% render_comment_reply_template for object %}
-  {% render_comment_reactions_panel_template %}
 </div>
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'django_comments_xtd/js/djcx.min.js' %}"></script>
+<script type="module" src="{% static 'django_comments_xtd/js/djcx.min.js' %}"></script>
 {% endblock %}

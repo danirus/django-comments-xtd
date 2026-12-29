@@ -31,6 +31,6 @@ describe("Test /16-def-dark--comment-published-js", () => {
     cy.get(".comment-form > form > div > p > a")
       .should("have.text", "comment")
       .and("have.attr", "href")
-      .and("include", "/comments/cr/17/8/");
+      .and("include", "/comments/cr/25/5/");
   });
 });

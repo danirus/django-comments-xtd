@@ -1,6 +1,7 @@
 {% extends "comments/base.html" %}
 
 {% load i18n %}
+{% load static %}
 {% load comments %}
 {% load comments_xtd %}
 
@@ -17,8 +18,8 @@
       </h6>
     </div>
     <div class="central-column">
-      <div class="djcx pb32">
-        {% include "comments/comment.html" with max_thread_level=0 %}
+      <div class="djcx pb32" {% render_xtdcomment_config for comment.content_object %}>
+        {% include "comments/comment.html" with max_thread_level=0 server_side_react=1 %}
 
         <section class="reaction-form">
           <h5 class="text-center">Feedback choices</h5>
@@ -40,4 +41,8 @@
     </div>
   </article>
 </main>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module" src="{% static 'django_comments_xtd/js/djcx.min.js' %}"></script>
 {% endblock %}

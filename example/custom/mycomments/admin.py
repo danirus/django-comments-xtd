@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.utils.translation import gettext_lazy as _
+
 from mycomments.models import MyComment
 
 from django_comments_xtd.admin import XtdCommentsAdmin

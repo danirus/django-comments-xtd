@@ -13,8 +13,6 @@ from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.defaults import bad_request
 
-from django_comments_xtd import get_model, signed
-
 from . import forget_me, remember_me
 from .decorators import not_authenticated
 from .forms import (
@@ -33,6 +31,7 @@ from .utils import (
     send_confirm_user_registration_request,
     send_confirm_user_reset_password_request,
 )
+from django_comments_xtd import get_model, signed
 
 
 def user_login(request):

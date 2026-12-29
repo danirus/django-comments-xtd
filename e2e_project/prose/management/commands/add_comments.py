@@ -2,11 +2,12 @@
 from datetime import datetime, timedelta
 from random import randint
 
-import pytz
 from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.sites.models import Site
 from django.core.management.base import BaseCommand
+
+import pytz
 from lorem_text import lorem
 from shared.users.models import User
 

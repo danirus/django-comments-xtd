@@ -4,9 +4,6 @@ from django.contrib.staticfiles.urls import staticfiles_urlpatterns
 from django.http.response import HttpResponseRedirect
 from django.urls import include, path, reverse
 
-from django_comments_xtd.conf import settings
-from django_comments_xtd.views import ReactToCommentView, VoteOnCommentView
-
 from .views import (
     AltReactToCommentView,
     AltVoteOnCommentView,
@@ -27,6 +24,8 @@ from .views import (
     prose_v,
     redirect_flag,
 )
+from django_comments_xtd.conf import settings
+from django_comments_xtd.views import ReactToCommentView, VoteOnCommentView
 
 
 def path_to_template(url_path):

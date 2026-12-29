@@ -1,7 +1,8 @@
-import markdown
 from django.template import Library
 from django.template.defaultfilters import stringfilter
 from django.utils.safestring import mark_safe
+
+import markdown
 
 register = Library()
 

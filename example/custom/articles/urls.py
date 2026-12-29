@@ -1,7 +1,8 @@
-from articles.models import Article
-from articles.views import ArticleDetailView
 from django.urls import re_path
 from django.views.generic import ListView
+
+from articles.models import Article
+from articles.views import ArticleDetailView
 
 urlpatterns = [
     re_path(

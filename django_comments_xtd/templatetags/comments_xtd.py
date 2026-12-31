@@ -515,7 +515,6 @@ class RenderCommentReactionsButtons(template.Node):
         context = {
             "reactions": get_reaction_enum(),
             "user_reactions": self.user_reactions.resolve(context),
-            "break_every": settings.COMMENTS_XTD_REACTIONS_ROW_LENGTH,
         }
         template_search_list = get_template_list("reactions_buttons")
         htmlstr = render_to_string(template_search_list, context)
@@ -809,7 +808,6 @@ class RenderReactionsPanel(template.Node):
         context = {
             "reactions": get_reaction_enum(),
             "user_reactions": self.user_reactions.resolve(context),
-            "break_every": settings.COMMENTS_XTD_REACTIONS_ROW_LENGTH,
         }
         template_search_list = get_template_list("reactions_panel")
         htmlstr = render_to_string(template_search_list, context)

@@ -101,10 +101,6 @@ COMMENTS_XTD_FN_USER_REPR = _get_username
 # comment form checked (True) or unchecked (False) by default.
 COMMENTS_XTD_DEFAULT_FOLLOWUP = False
 
-# How many reaction buttons can be displayed
-# in a row before it breaks into another row.
-COMMENTS_XTD_REACTIONS_ROW_LENGTH = 4
-
 # How many users are listed when hovering a reaction.
 COMMENTS_XTD_MAX_USERS_IN_TOOLTIP = 10
 

@@ -1,6 +1,6 @@
 # v3
 
-* Implement reactions JavaScript widget positioning (up, bottom, left, right).
+* Make the app CSS responsive (ongoing).
 * Document `commentvote` JavaScript event.
 * Document all CSS customizable vars.
 * Document folding/unfolding with JavaScript (sessionStorage).

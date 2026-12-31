@@ -9,12 +9,12 @@ A Django pluggable application that adds comments to your project.
 It extends the original [Django Comments Framework](https://pypi.python.org/pypi/django-contrib-comments) with the following features:
 
 * Thread support, so comments can be nested.
-* Customizable maximum thread level on per `app.model` basis.
+* Customizable maximum thread level on per app-model basis.
 * Optional notifications on follow-up comments via email.
 * Mute links to allow cancellation of follow-up notifications.
 * Comment confirmation via email when users are not authenticated.
 * Comments hit the database only after they have been confirmed.
-* Enable comment reactions, comment votes and comment flagging on per `app.model` basis.
+* Enable comment reactions, comment votes and comment flagging on per app-model basis.
 * Comment reactions visitors can choose are customizable. Defaults to thumb up and thumb down.
 * Several themes available.
 * Plain vanilla JavaScript plugin.

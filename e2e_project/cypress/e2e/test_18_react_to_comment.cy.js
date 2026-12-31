@@ -40,19 +40,6 @@ describe("Test /18-def-dark--react-to-comment", () => {
       .should("not.have.class", "comment--in-thread");
   });
 
-  it("displays two rows of buttons, and a total of 8 buttons", () => {
-    cy.get("form > div.buttons-row")
-      .should("have.length", 2);
-
-    cy.get("form > div.buttons-row button")
-      .should("have.length", 8);
-
-    cy.get("form div.buttons-row").first()
-      .find("button:nth-child(3)")
-      .should("have.attr", "value", "S")
-      .should("contain", "Smile");
-  });
-
   it("can receive the 'rocket' reaction and then remove it", () => {
     /*
      * This test clicks on the button "SMILE", checks that the comment
@@ -61,8 +48,8 @@ describe("Test /18-def-dark--react-to-comment", () => {
      * in the comment.
      */
     // Find the 'flag' button and click on it.
-    cy.get("form > div.buttons-row").last()
-      .find("button:nth-child(3)")
+    cy.get("form > div.buttons").last()
+      .find("button:nth-child(7)")
       .should("have.attr", "value", "R")
       .should("contain", "Rocket")
       .click();
@@ -124,8 +111,8 @@ describe("Test /18-def-dark--react-to-comment", () => {
 
     // There is a button with class 'active' corresponding to the
     // Rocket reaction.
-    cy.get("form > div.buttons-row").last()
-      .find("button:nth-child(3)")
+    cy.get("form > div.buttons").last()
+      .find("button:nth-child(7)")
       .should("have.attr", "value", "R")
       .click();
 

@@ -7,18 +7,19 @@
   {{ block.super }}
   <style>
     :root {
-      --font-size-monospace: 1.2rem;
-      --font-weight-monospace: 650;
+      --font-size-monospace: 1.1rem;
+      --font-weight-monospace: 500;
     }
 
-    .mockups-grid {
-      display: grid;
-      grid-template-columns: auto 1fr 1fr;
+    .mockup-test {
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
       font-family: "Red Hat Mono", monospace;
       font-size: .9rem;
 
-      > span {
-        padding: 0 .5rem;
+      > span:first-child {
+        flex-grow: 1;
       }
     }
   </style>
@@ -27,76 +28,76 @@
 {% block content %}
 <main>
   <div class="container">
-    <div class="intro big fw300">
-      The <strong>e2e project</strong> helps with the development of CSS and HTML templates, and runs end-to-end and JavaScript tests using Cypress.
-    </div>
+    <p>The <strong>e2e project</strong> helps with the development of CSS and HTML templates, and runs end-to-end and JavaScript tests using Cypress. It has a <code>prose</code> app with three models: <code>Article</code>, <code>Story</code> and <code>Tale</code>.
+    </p>
+    <p><code>COMMENTS_XTD_APP_MODEL_CONFIG</code> configures comments so that <code>Article</code> does not have flagging, reactions nor votes, and does not use JavaScript. Instead, comments sent to <code>Story</code> instances support flagging, reactions and votes, fully handled with Django, no JavaScript plugin. Comments to <code>Tale</code> instances however, handle flagging, reactions and votes with the vanilla JavaScript plugin.</p>
   </div>
   <div class="container">
     <div>
       <section class="column">
         <h5>-- Standard views:</h5>
-        <div class="mockups-grid">
-          {% for mockup in standard_views %}
-          <span class="">{{ mockup.title }}</span>
-          <span>{% if mockup.url1 %}<a href="{% url mockup.url1 %}">light</a>{% else %}-----{% endif %}</span>
-          <span>{% if mockup.url2 %}<a href="{% url mockup.url2 %}">dark</a>{% else %}----{% endif %}</span>
-          {% endfor %}
-        </div>
+        {% for mockup in standard_views %}
+          <div class="mockup-test">
+            <span>{{ mockup.title }}</span>
+            <span>{% if mockup.url1 %}<a href="{% url mockup.url1 %}">light</a>{% else %}-----{% endif %}</span>
+            <span>{% if mockup.url2 %}<a href="{% url mockup.url2 %}">dark</a>{% else %}----{% endif %}</span>
+          </div>
+        {% endfor %}
       </section>
 
       <section class="column">
         <h5>-- <code>default</code> theme mockups:</h5>
-        <div class="mockups-grid">
-          {% for mockup in default_theme_mockups %}
-          <span class="">{{ mockup.title }}</span>
-          <span>{% if mockup.url1 %}<a href="{% url mockup.url1 %}">light</a>{% else %}-----{% endif %}</span>
-          <span>{% if mockup.url2 %}<a href="{% url mockup.url2 %}">dark</a>{% else %}----{% endif %}</span>
-          {% endfor %}
-        </div>
+        {% for mockup in default_theme_mockups %}
+          <div class="mockup-test">
+            <span>{{ mockup.title }}</span>
+            <span>{% if mockup.url1 %}<a href="{% url mockup.url1 %}">light</a>{% else %}-----{% endif %}</span>
+            <span>{% if mockup.url2 %}<a href="{% url mockup.url2 %}">dark</a>{% else %}----{% endif %}</span>
+          </div>
+        {% endfor %}
       </section>
 
       <section class="column">
         <h5>-- <code>avatar_in_thread</code> mockups:</h5>
-        <div class="mockups-grid">
-          {% for mockup in avatar_in_thread_theme_mockups %}
-          <span class="">{{ mockup.title }}</span>
-          <span>{% if mockup.url1 %}<a href="{% url mockup.url1 %}">light</a>{% else %}-----{% endif %}</span>
-          <span>{% if mockup.url2 %}<a href="{% url mockup.url2 %}">dark</a>{% else %}----{% endif %}</span>
-          {% endfor %}
-        </div>
+        {% for mockup in avatar_in_thread_theme_mockups %}
+          <div class="mockup-test">
+            <span>{{ mockup.title }}</span>
+            <span>{% if mockup.url1 %}<a href="{% url mockup.url1 %}">light</a>{% else %}-----{% endif %}</span>
+            <span>{% if mockup.url2 %}<a href="{% url mockup.url2 %}">dark</a>{% else %}----{% endif %}</span>
+          </div>
+        {% endfor %}
       </section>
 
       <section class="column">
         <h5>-- <code>feedback_in_header</code> mockups:</h5>
-        <div class="mockups-grid">
-          {% for mockup in feedback_in_header_theme_mockups %}
-          <span class="">{{ mockup.title }}</span>
-          <span>{% if mockup.url1 %}<a href="{% url mockup.url1 %}">light</a>{% else %}-----{% endif %}</span>
-          <span>{% if mockup.url2 %}<a href="{% url mockup.url2 %}">dark</a>{% else %}----{% endif %}</span>
-          {% endfor %}
-        </div>
+        {% for mockup in feedback_in_header_theme_mockups %}
+          <div class="mockup-test">
+            <span>{{ mockup.title }}</span>
+            <span>{% if mockup.url1 %}<a href="{% url mockup.url1 %}">light</a>{% else %}-----{% endif %}</span>
+            <span>{% if mockup.url2 %}<a href="{% url mockup.url2 %}">dark</a>{% else %}----{% endif %}</span>
+          </div>
+        {% endfor %}
       </section>
 
       <section class="column">
         <h5>-- <code>avatar_in_header</code> mockups:</h5>
-        <div class="mockups-grid">
-          {% for mockup in avatar_in_header_theme_mockups %}
-          <span class="">{{ mockup.title }}</span>
-          <span>{% if mockup.url1 %}<a href="{% url mockup.url1 %}">light</a>{% else %}-----{% endif %}</span>
-          <span>{% if mockup.url2 %}<a href="{% url mockup.url2 %}">dark</a>{% else %}----{% endif %}</span>
-          {% endfor %}
-        </div>
+        {% for mockup in avatar_in_header_theme_mockups %}
+          <div class="mockup-test">
+            <span>{{ mockup.title }}</span>
+            <span>{% if mockup.url1 %}<a href="{% url mockup.url1 %}">light</a>{% else %}-----{% endif %}</span>
+            <span>{% if mockup.url2 %}<a href="{% url mockup.url2 %}">dark</a>{% else %}----{% endif %}</span>
+          </div>
+        {% endfor %}
       </section>
 
       <section class="column">
         <h5>-- Almost pure HTML mockups:</h5>
-        <div class="mockups-grid">
-          {% for mockup in fixed %}
-          <span class="">{{ mockup.title }}</span>
-          <span>{% if mockup.url1 %}<a href="{% url mockup.url1 %}">light</a>{% else %}-----{% endif %}</span>
-          <span>{% if mockup.url2 %}<a href="{% url mockup.url2 %}">dark</a>{% else %}----{% endif %}</span>
-          {% endfor %}
-        </div>
+        {% for mockup in fixed %}
+          <div class="mockup-test">
+            <span>{{ mockup.title }}</span>
+            <span>{% if mockup.url1 %}<a href="{% url mockup.url1 %}">light</a>{% else %}-----{% endif %}</span>
+            <span>{% if mockup.url2 %}<a href="{% url mockup.url2 %}">dark</a>{% else %}----{% endif %}</span>
+          </div>
+        {% endfor %}
       </section>
     </div>
   </div>

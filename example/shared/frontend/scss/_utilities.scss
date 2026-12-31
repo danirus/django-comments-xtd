@@ -12,23 +12,6 @@ a:hover {
   text-decoration: none;
 }
 
-.intro {
-  width: 100%;
-  padding: 2em 1em;
-  line-height: 1.5em;
-  color: var(--intro-color);
-}
-
-@media screen and (width < 375px) {
-  .intro {
-    padding: 2em 0;
-  }
-}
-
-.intro .container {
-  flex-direction: column;
-}
-
 /* --------------------------------------------- */
 main {
   flex: 1 0 auto;
@@ -37,6 +20,7 @@ main {
 }
 
 main p {
+  margin: .5rem 0;
   line-height: 1.5em;
 }
 

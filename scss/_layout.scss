@@ -42,9 +42,8 @@
 
   .reactions-panel-tooltip {
     display: none;
-    width: max-content;
     position: absolute;
-    min-width: 150px;
+    width: var(--djcx-reactions-panel-width);
     z-index: 2;
     top: 0;
     left: 0;
@@ -561,15 +560,15 @@
     justify-content: center;
   }
 
-  .reaction-form div.buttons-row,
-  .vote-form div.buttons-row {
+  .reaction-form div.buttons,
+  .vote-form div.buttons {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    margin: 0 auto;
+    max-width: 576px;
     text-align: center;
-
-    button {
-      margin: 2px;
-    }
+    gap: 8px;
   }
 
   .reaction-form .emoji,

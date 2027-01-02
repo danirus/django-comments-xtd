@@ -1,0 +1,493 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-11-23 23:14+0100\n"
+"PO-Revision-Date: 2024-11-23 23:41+0100\n"
+"Last-Translator: Administrator  <admin@example.com>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_Hant\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: django_comments_xtd/api/serializers.py:284
+#: django_comments_xtd/templates/comments/list.html:25
+#: django_comments_xtd/templates/django_comments_xtd/comment.html:16
+#: django_comments_xtd/templates/django_comments_xtd/comment_tree.html:38
+msgid "This comment has been removed."
+msgstr "此留言已被移除。"
+
+#: django_comments_xtd/forms.py:13
+msgid "Notify me about follow-up comments"
+msgstr "有後續留言時通知我"
+
+#: django_comments_xtd/forms.py:29
+msgid "Name"
+msgstr "姓名"
+
+#: django_comments_xtd/forms.py:31
+msgid "name"
+msgstr "姓名"
+
+#: django_comments_xtd/forms.py:33
+msgid "Mail"
+msgstr "電子郵件"
+
+#: django_comments_xtd/forms.py:34
+msgid "Required for comment verification"
+msgstr "留言驗證需要"
+
+#: django_comments_xtd/forms.py:36
+msgid "mail address"
+msgstr "電子郵件地址"
+
+#: django_comments_xtd/forms.py:38
+msgid "Link"
+msgstr "連結"
+
+#: django_comments_xtd/forms.py:41
+msgid "url your name links to (optional)"
+msgstr "你的姓名連結到的網址（選填）"
+
+#: django_comments_xtd/forms.py:45
+msgid "Your comment"
+msgstr "你的留言"
+
+#: django_comments_xtd/models.py:68
+msgid "Notify follow-up comments"
+msgstr "通知後續留言"
+
+#: django_comments_xtd/templates/404.html:9
+msgid "Page not found"
+msgstr "找不到頁面"
+
+#: django_comments_xtd/templates/comments/comment_notification_email.txt:1
+msgid "A new comment has been sent to the following URL:"
+msgstr "已將新留言傳送至以下網址："
+
+#: django_comments_xtd/templates/comments/comment_notification_email.txt:5
+#: django_comments_xtd/templates/django_comments_xtd/email_followup_comment.html:5
+#: django_comments_xtd/templates/django_comments_xtd/email_followup_comment.txt:8
+msgid "Sent by"
+msgstr "傳送者"
+
+#: django_comments_xtd/templates/comments/comment_notification_email.txt:6
+#| msgid "mail address"
+msgid "Email address"
+msgstr "電子郵件地址"
+
+#: django_comments_xtd/templates/comments/comment_notification_email.txt:8
+#: django_comments_xtd/templates/django_comments_xtd/email_confirmation_request.txt:7
+#: django_comments_xtd/templates/django_comments_xtd/email_followup_comment.txt:10
+#: django_comments_xtd/templates/django_comments_xtd/removal_notification_email.txt:3
+#| msgid "Comment reply"
+msgid "Comment"
+msgstr "留言"
+
+#: django_comments_xtd/templates/comments/delete.html:5
+msgid "Remove comment"
+msgstr "移除留言"
+
+#: django_comments_xtd/templates/comments/delete.html:11
+msgid "Remove this comment?"
+msgstr "移除此留言？"
+
+#: django_comments_xtd/templates/comments/delete.html:16
+msgid ""
+"As a moderator you can delete comments. Deleting a comment does not remove "
+"it from the site, only prevents your website from showing the text. Click on"
+" the remove button to delete the following comment:"
+msgstr "作為版主，你可以刪除留言。刪除留言不會將它從網站移除，只會讓你的網站不再顯示該文字。點擊移除按鈕以刪除以下留言："
+
+#: django_comments_xtd/templates/comments/delete.html:41
+msgid "Remove"
+msgstr "移除"
+
+#: django_comments_xtd/templates/comments/delete.html:42
+#: django_comments_xtd/templates/comments/flag.html:54
+#: django_comments_xtd/templates/django_comments_xtd/dislike.html:69
+#: django_comments_xtd/templates/django_comments_xtd/like.html:68
+msgid "cancel"
+msgstr "取消"
+
+#: django_comments_xtd/templates/comments/deleted.html:5
+msgid "Comment removed"
+msgstr "留言已移除"
+
+#: django_comments_xtd/templates/comments/deleted.html:12
+msgid "The comment has been removed."
+msgstr "此留言已被移除。"
+
+#: django_comments_xtd/templates/comments/deleted.html:13
+#: django_comments_xtd/templates/comments/flagged.html:13
+msgid ""
+"Thank you for taking the time to improve the quality of discussion in our "
+"site."
+msgstr "感謝你花時間提升我們網站的討論品質。"
+
+#: django_comments_xtd/templates/comments/flag.html:5
+msgid "Flag comment"
+msgstr "標記留言"
+
+#: django_comments_xtd/templates/comments/flag.html:15
+msgid "Flag this comment?"
+msgstr "標記此留言？"
+
+#: django_comments_xtd/templates/comments/flag.html:19
+msgid ""
+"Click on the flag button to mark the following comment as inappropriate."
+msgstr "點擊標記按鈕，將以下留言標記為不適當。"
+
+#: django_comments_xtd/templates/comments/flag.html:41
+#: django_comments_xtd/templates/django_comments_xtd/comment.html:12
+#: django_comments_xtd/templates/django_comments_xtd/dislike.html:47
+#: django_comments_xtd/templates/django_comments_xtd/like.html:47
+msgid "Posted to "
+msgstr "發布至 "
+
+#: django_comments_xtd/templates/comments/flag.html:53
+msgid "Flag"
+msgstr "標記"
+
+#: django_comments_xtd/templates/comments/flagged.html:5
+msgid "Comment flagged"
+msgstr "留言已標記"
+
+#: django_comments_xtd/templates/comments/flagged.html:12
+msgid "The comment has been flagged."
+msgstr "此留言已被標記。"
+
+#: django_comments_xtd/templates/comments/form.html:59
+msgid "send"
+msgstr "傳送"
+
+#: django_comments_xtd/templates/comments/form.html:60
+msgid "preview"
+msgstr "預覽"
+
+#: django_comments_xtd/templates/comments/list.html:15
+#: django_comments_xtd/templates/django_comments_xtd/comment_tree.html:13
+msgid "moderator"
+msgstr "版主"
+
+#: django_comments_xtd/templates/comments/list.html:15
+#: django_comments_xtd/templates/django_comments_xtd/comment_tree.html:13
+msgid "comment permalink"
+msgstr "留言永久連結"
+
+#: django_comments_xtd/templates/comments/list.html:19
+#: django_comments_xtd/templates/django_comments_xtd/comment_tree.html:31
+msgid "remove comment"
+msgstr "移除留言"
+
+#: django_comments_xtd/templates/comments/posted.html:8
+msgid "Comment confirmation requested."
+msgstr "已要求留言確認。"
+
+#: django_comments_xtd/templates/comments/posted.html:14
+#| msgid ""
+#| "A confirmation message has been sent to your\n"
+#| "  email address. Please, click on the link in the message to confirm\n"
+#| "  your comment."
+msgid ""
+"A confirmation message has been sent to your\n"
+"        email address. Please, click on the link in the message to confirm\n"
+"        your comment."
+msgstr "確認訊息已傳送至你的電子郵件地址。請點擊訊息中的連結以確認你的留言。"
+
+#: django_comments_xtd/templates/comments/posted.html:19
+msgid "Go back to"
+msgstr "返回"
+
+#: django_comments_xtd/templates/comments/preview.html:5
+msgid "Preview your comment"
+msgstr "預覽你的留言"
+
+#: django_comments_xtd/templates/comments/preview.html:12
+#| msgid "Preview your comment for:"
+msgid "Preview of your comment for:"
+msgstr "你的留言預覽，針對："
+
+#: django_comments_xtd/templates/comments/preview.html:21
+msgid "Empty comment."
+msgstr "空留言。"
+
+#: django_comments_xtd/templates/comments/preview.html:44
+#: django_comments_xtd/templates/django_comments_xtd/reply.html:32
+#| msgid "Your comment"
+msgid "Post your comment"
+msgstr "發布你的留言"
+
+#: django_comments_xtd/templates/django_comments_xtd/comment_list.html:5
+#| msgid "Comment reply"
+msgid "Comment list"
+msgstr "留言清單"
+
+#: django_comments_xtd/templates/django_comments_xtd/comment_list.html:13
+msgid "List of comments"
+msgstr "留言清單"
+
+#: django_comments_xtd/templates/django_comments_xtd/comment_list.html:22
+#| msgid "Your comment"
+msgid "No comments yet."
+msgstr "尚無留言。"
+
+#: django_comments_xtd/templates/django_comments_xtd/comment_tree.html:19
+#, python-format
+msgid "A user has flagged this comment as inappropriate."
+msgid_plural "%(counter)s users have flagged this comment as inappropriate."
+msgstr[0] "一位使用者已將此留言標記為不適當。"
+msgstr[1] "%(counter)s 位使用者已將此留言標記為不適當。"
+
+#: django_comments_xtd/templates/django_comments_xtd/comment_tree.html:23
+msgid "comment flagged"
+msgstr "留言已標記"
+
+#: django_comments_xtd/templates/django_comments_xtd/comment_tree.html:26
+msgid "flag comment"
+msgstr "標記留言"
+
+#: django_comments_xtd/templates/django_comments_xtd/comment_tree.html:49
+msgid "Reply"
+msgstr "回覆"
+
+#: django_comments_xtd/templates/django_comments_xtd/discarded.html:4
+msgid "Comment discarded"
+msgstr "留言已捨棄"
+
+#: django_comments_xtd/templates/django_comments_xtd/discarded.html:7
+msgid "Comment automatically discarded"
+msgstr "留言已自動捨棄"
+
+#: django_comments_xtd/templates/django_comments_xtd/discarded.html:8
+msgid "Sorry, your comment has been automatically discarded"
+msgstr "抱歉，你的留言已被自動捨棄"
+
+#: django_comments_xtd/templates/django_comments_xtd/dislike.html:5
+#: django_comments_xtd/templates/django_comments_xtd/like.html:5
+msgid "Confirm your opinion"
+msgstr "確認你的意見"
+
+#: django_comments_xtd/templates/django_comments_xtd/dislike.html:17
+msgid "You didn't like this comment, do you want to change it?"
+msgstr "你不喜歡此留言，要更改嗎？"
+
+#: django_comments_xtd/templates/django_comments_xtd/dislike.html:19
+msgid "Do you dislike this comment?"
+msgstr "你不喜歡此留言嗎？"
+
+#: django_comments_xtd/templates/django_comments_xtd/dislike.html:25
+#: django_comments_xtd/templates/django_comments_xtd/like.html:25
+msgid "Please, confirm your opinion about the comment."
+msgstr "請確認你對此留言的意見。"
+
+#: django_comments_xtd/templates/django_comments_xtd/dislike.html:56
+msgid ""
+"Click on the \"withdraw\" button if you want to withdraw your negative "
+"opinion on this comment."
+msgstr "如果你想撤回對此留言的負面意見，請點擊「撤回」按鈕。"
+
+#: django_comments_xtd/templates/django_comments_xtd/dislike.html:65
+#: django_comments_xtd/templates/django_comments_xtd/like.html:64
+msgid "Withdraw"
+msgstr "撤回"
+
+#: django_comments_xtd/templates/django_comments_xtd/dislike.html:67
+msgid "I dislike it"
+msgstr "我不喜歡"
+
+#: django_comments_xtd/templates/django_comments_xtd/disliked.html:4
+msgid "You disliked the comment"
+msgstr "你不喜歡此留言"
+
+#: django_comments_xtd/templates/django_comments_xtd/disliked.html:7
+#: django_comments_xtd/templates/django_comments_xtd/liked.html:7
+msgid "Thanks for taking the time to participate."
+msgstr "感謝你花時間參與。"
+
+#: django_comments_xtd/templates/django_comments_xtd/email_confirmation_request.html:3
+#: django_comments_xtd/templates/django_comments_xtd/email_confirmation_request.txt:3
+msgid ""
+"You or someone in behalf of you have requested to post a comment into this "
+"page:"
+msgstr "你或代表你的人已要求在此頁面發布留言："
+
+#: django_comments_xtd/templates/django_comments_xtd/email_confirmation_request.html:7
+#: django_comments_xtd/templates/django_comments_xtd/email_followup_comment.html:8
+#| msgid "Remove comment"
+msgid "The comment"
+msgstr "此留言"
+
+#: django_comments_xtd/templates/django_comments_xtd/email_confirmation_request.html:11
+#: django_comments_xtd/templates/django_comments_xtd/email_confirmation_request.txt:11
+#, python-format
+msgid ""
+"If you do not wish to post the comment, please ignore this message or report"
+" an incident to %(contact)s. Otherwise click on the link below to confirm "
+"the comment."
+msgstr "如果你不想發布此留言，請忽略此訊息，或向 %(contact)s 回報事件。否則，請點擊以下連結以確認留言。"
+
+#: django_comments_xtd/templates/django_comments_xtd/email_confirmation_request.html:15
+#: django_comments_xtd/templates/django_comments_xtd/email_confirmation_request.txt:15
+msgid ""
+"If clicking does not work, you can also copy and paste the address into your"
+" browser's address window."
+msgstr "如果點擊無效，你也可以將地址複製並貼上到瀏覽器的地址列。"
+
+#: django_comments_xtd/templates/django_comments_xtd/email_confirmation_request.html:17
+#: django_comments_xtd/templates/django_comments_xtd/email_confirmation_request.txt:16
+#| msgid "Preview your comment"
+msgid "Thanks for your comment!"
+msgstr "感謝你的留言！"
+
+#: django_comments_xtd/templates/django_comments_xtd/email_confirmation_request.html:19
+#: django_comments_xtd/templates/django_comments_xtd/email_confirmation_request.txt:19
+#: django_comments_xtd/templates/django_comments_xtd/email_followup_comment.html:14
+#: django_comments_xtd/templates/django_comments_xtd/email_followup_comment.txt:20
+msgid "Kind regards"
+msgstr "謹此致意"
+
+#: django_comments_xtd/templates/django_comments_xtd/email_followup_comment.html:3
+#: django_comments_xtd/templates/django_comments_xtd/email_followup_comment.txt:4
+msgid "There is a new comment following up yours."
+msgstr "有一則新留言回覆你的留言。"
+
+#: django_comments_xtd/templates/django_comments_xtd/email_followup_comment.html:12
+#, python-format
+msgid ""
+"Click <a "
+"href=\"http://%(site_domain)s%(mute_url)s\">http://%(site_domain)s%(mute_url_short)s...</a>"
+" to mute the comments thread. You will no longer receive follow-up "
+"notifications."
+msgstr "點擊 <a href=\"http://%(site_domain)s%(mute_url)s\">http://%(site_domain)s%(mute_url_short)s...</a> 以靜音此留言串。你將不再收到後續通知。"
+
+#: django_comments_xtd/templates/django_comments_xtd/email_followup_comment.txt:6
+msgid "Post"
+msgstr "發布"
+
+#: django_comments_xtd/templates/django_comments_xtd/email_followup_comment.txt:15
+msgid ""
+"Click on the following link to mute the comments thread. You will no longer "
+"receive follow-up notifications:"
+msgstr "點擊以下連結以靜音此留言串。你將不再收到後續通知："
+
+#: django_comments_xtd/templates/django_comments_xtd/like.html:17
+msgid "You liked this comment, do you want to change it?"
+msgstr "你喜歡此留言，要更改嗎？"
+
+#: django_comments_xtd/templates/django_comments_xtd/like.html:19
+msgid "Do you like this comment?"
+msgstr "你喜歡此留言嗎？"
+
+#: django_comments_xtd/templates/django_comments_xtd/like.html:55
+msgid ""
+"Click on the \"withdraw\" button if you want to withdraw your positive "
+"opinion on this comment."
+msgstr "如果你想撤回對此留言的正面意見，請點擊「撤回」按鈕。"
+
+#: django_comments_xtd/templates/django_comments_xtd/like.html:66
+msgid "I like it"
+msgstr "我喜歡"
+
+#: django_comments_xtd/templates/django_comments_xtd/liked.html:4
+msgid "Your opinion is appreciated"
+msgstr "感謝你的意見"
+
+#: django_comments_xtd/templates/django_comments_xtd/moderated.html:4
+msgid "Comment requires approval"
+msgstr "留言需要核准"
+
+#: django_comments_xtd/templates/django_comments_xtd/moderated.html:10
+msgid "Comment in moderation"
+msgstr "留言審核中"
+
+#: django_comments_xtd/templates/django_comments_xtd/moderated.html:16
+#| msgid ""
+#| "\n"
+#| "  Your comment is in moderation.<br/>\n"
+#| "  It has to be reviewed before being published.<br/>\n"
+#| "  Thank you for your patience and understanding.\n"
+#| "  "
+msgid ""
+"\n"
+"          Your comment is in moderation.<br/>\n"
+"          It has to be reviewed before being published.<br/>\n"
+"          Thank you for your patience and understanding.\n"
+"        "
+msgstr "你的留言正在審核中。<br/>發布前必須經過審查。<br/>感謝你的耐心與理解。"
+
+#: django_comments_xtd/templates/django_comments_xtd/moderated.html:24
+#, python-format
+#| msgid ""
+#| "\n"
+#| "  Go back to <a href=\"%(content_object_url)s\">%(content_object_str)s</a>\n"
+#| "  "
+msgid ""
+"\n"
+"          Go back to: <a href=\"%(content_object_url)s\">%(content_object_str)s</a>\n"
+"        "
+msgstr "返回：<a href=\"%(content_object_url)s\">%(content_object_str)s</a>"
+
+#: django_comments_xtd/templates/django_comments_xtd/muted.html:4
+msgid "Comment thread muted"
+msgstr "留言串已靜音"
+
+#: django_comments_xtd/templates/django_comments_xtd/muted.html:7
+msgid "Comment thread has been muted"
+msgstr "留言串已被靜音"
+
+#: django_comments_xtd/templates/django_comments_xtd/muted.html:9
+msgid "You will no longer receive email notifications for comments sent to"
+msgstr "你將不再收到傳送至以下對象的留言電子郵件通知"
+
+#: django_comments_xtd/templates/django_comments_xtd/only_users_can_post.html:5
+msgid "Only registered users can post comments."
+msgstr "只有註冊使用者可以發布留言。"
+
+#: django_comments_xtd/templates/django_comments_xtd/removal_notification_email.txt:1
+msgid "A removal suggestion has been received for the following comment:"
+msgstr "已收到以下留言的移除建議："
+
+#: django_comments_xtd/templates/django_comments_xtd/removal_notification_email.txt:7
+msgid "Posted to the following URL"
+msgstr "發布至以下網址"
+
+#: django_comments_xtd/templates/django_comments_xtd/removal_notification_email.txt:10
+msgid "Removal suggested by"
+msgstr "移除建議者"
+
+#: django_comments_xtd/templates/django_comments_xtd/reply.html:6
+msgid "Comment reply"
+msgstr "留言回覆"
+
+#: django_comments_xtd/templates/django_comments_xtd/reply.html:12
+msgid "Reply to comment"
+msgstr "回覆留言"
+
+#: django_comments_xtd/tests/apiauth.py:18
+msgid "Invalid token header. No credentials provided."
+msgstr "權杖標頭無效。未提供憑證。"
+
+#: django_comments_xtd/tests/apiauth.py:21
+msgid "Invalid token header.Token string should not contain spaces."
+msgstr "權杖標頭無效。權杖字串不應包含空格。"
+
+#: django_comments_xtd/tests/apiauth.py:28
+msgid ""
+"Invalid token header. Token string should not contain invalid characters."
+msgstr "權杖標頭無效。權杖字串不應包含無效字元。"
+
+#: django_comments_xtd/views.py:60
+msgid "comment confirmation request"
+msgstr "留言確認要求"
+
+#: django_comments_xtd/views.py:278
+msgid "new comment posted"
+msgstr "已發布新留言"
